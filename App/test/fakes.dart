@@ -40,6 +40,14 @@ class FakePermissionService implements PermissionService {
   @override
   Future<PermissionResult> requestBluetooth() async => result = afterRequest;
 
+  PermissionResult notifications = PermissionResult.granted;
+
+  @override
+  Future<PermissionResult> notificationStatus() async => notifications;
+
+  @override
+  Future<PermissionResult> requestNotifications() async => notifications;
+
   @override
   Future<bool> openSettings() async => true;
 }

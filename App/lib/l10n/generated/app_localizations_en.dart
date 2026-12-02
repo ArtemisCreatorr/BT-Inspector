@@ -357,4 +357,42 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'Firmware check finished: $_temp0.';
   }
+
+  @override
+  String notificationFirmwareTitle(String device) {
+    return 'New firmware for $device';
+  }
+
+  @override
+  String notificationFirmwareBody(String latest, String installed) {
+    return 'Version $latest is available (installed: $installed).';
+  }
+
+  @override
+  String notificationFirmwareBodyShort(String latest) {
+    return 'Version $latest is available.';
+  }
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsExplanation =>
+      'BT Inspector notifies you when new firmware is available for one of your devices.';
+
+  @override
+  String get notificationsDeniedConsequence =>
+      'If you deny it, you get no notifications. Available updates are still shown in the app.';
+
+  @override
+  String get notificationsAllowed => 'Notifications are allowed.';
+
+  @override
+  String get notificationsDenied => 'Notifications are not allowed.';
+
+  @override
+  String get allowNotifications => 'Allow notifications';
+
+  @override
+  String get notNow => 'Not now';
 }

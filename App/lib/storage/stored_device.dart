@@ -17,6 +17,7 @@ class StoredDevice {
     this.latestVersion,
     this.firmwareStatus,
     this.firmwareCheckedAt,
+    this.notifiedVersion,
   });
 
   final String address;
@@ -40,6 +41,9 @@ class StoredDevice {
   final String? firmwareStatus;
   final DateTime? firmwareCheckedAt;
 
+  /// Firmware version the user was last notified about.
+  final String? notifiedVersion;
+
   String get displayName =>
       (name != null && name!.trim().isNotEmpty) ? name! : address;
 
@@ -58,6 +62,7 @@ class StoredDevice {
     latestVersion: row['latest_version'] as String?,
     firmwareStatus: row['firmware_status'] as String?,
     firmwareCheckedAt: _date(row['firmware_checked_at']),
+    notifiedVersion: row['notified_version'] as String?,
   );
 
   static DateTime? _date(Object? millis) =>

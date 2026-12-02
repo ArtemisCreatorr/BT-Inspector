@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../../settings/settings_controller.dart';
+import 'notification_permission_tile.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -42,6 +43,8 @@ class SettingsScreen extends StatelessWidget {
                   settings.setThemeMode(selection.single),
             ),
           ),
+          _SectionHeader(l10n.notificationsTitle),
+          const NotificationPermissionTile(),
         ],
       ),
     );

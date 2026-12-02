@@ -705,6 +705,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Firmware check finished: {count, plural, =0{no updates available} =1{1 update available} other{{count} updates available}}.'**
   String firmwareCheckDone(int count);
+
+  /// No description provided for @notificationFirmwareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New firmware for {device}'**
+  String notificationFirmwareTitle(String device);
+
+  /// No description provided for @notificationFirmwareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {latest} is available (installed: {installed}).'**
+  String notificationFirmwareBody(String latest, String installed);
+
+  /// No description provided for @notificationFirmwareBodyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {latest} is available.'**
+  String notificationFirmwareBodyShort(String latest);
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'BT Inspector notifies you when new firmware is available for one of your devices.'**
+  String get notificationsExplanation;
+
+  /// No description provided for @notificationsDeniedConsequence.
+  ///
+  /// In en, this message translates to:
+  /// **'If you deny it, you get no notifications. Available updates are still shown in the app.'**
+  String get notificationsDeniedConsequence;
+
+  /// No description provided for @notificationsAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are allowed.'**
+  String get notificationsAllowed;
+
+  /// No description provided for @notificationsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are not allowed.'**
+  String get notificationsDenied;
+
+  /// No description provided for @allowNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get allowNotifications;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
 }
 
 class _AppLocalizationsDelegate

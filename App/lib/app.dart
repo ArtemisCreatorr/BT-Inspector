@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 import 'devices/devices_controller.dart';
 import 'firmware/firmware_controller.dart';
 import 'l10n/generated/app_localizations.dart';
+import 'notifications/notification_service.dart';
+import 'permissions/permission_service.dart';
 import 'settings/settings_controller.dart';
 import 'storage/device_store.dart';
 import 'ui/home_screen.dart';
@@ -17,12 +19,16 @@ class BtInspectorApp extends StatelessWidget {
     required this.store,
     required this.devices,
     required this.firmware,
+    required this.notifications,
+    required this.permissions,
   });
 
   final SettingsController settings;
   final DeviceStore store;
   final DevicesController devices;
   final FirmwareController firmware;
+  final NotificationService notifications;
+  final PermissionService permissions;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +38,8 @@ class BtInspectorApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: store),
         ChangeNotifierProvider.value(value: devices),
         ChangeNotifierProvider.value(value: firmware),
+        Provider.value(value: notifications),
+        Provider.value(value: permissions),
       ],
       child: Consumer<SettingsController>(
         builder: (context, settings, _) => MaterialApp(

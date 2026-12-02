@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../notifications/notification_service.dart';
 import '../storage/device_store.dart';
 import '../storage/stored_device.dart';
 import 'firmware_provider.dart';
@@ -10,10 +11,17 @@ import 'firmware_service.dart';
 /// The check runs once on app start for all stored devices, and manually from the detail
 /// and history screens.
 class FirmwareController extends ChangeNotifier {
-  FirmwareController({required this._service, required this._store});
+  FirmwareController({
+    required this._service,
+    required this._store,
+    this._notifier,
+  });
 
   final FirmwareService _service;
   final DeviceStore _store;
+
+  /// FR-04: informs the user about new firmware for a stored device.
+  final FirmwareNotifier? _notifier;
 
   final Map<String, FirmwareCheckResult> _results = {};
   final Set<String> _checking = {};
@@ -105,7 +113,30 @@ class FirmwareController extends ChangeNotifier {
         checkedAt: result.checkedAt,
       );
     }
+    await _notifyIfNew(device, result);
     notifyListeners();
     return result;
+  }
+
+  /// Notifies once per new version; a later, even newer version notifies again.
+  Future<void> _notifyIfNew(
+    StoredDevice device,
+    FirmwareCheckResult result,
+  ) async {
+    final latest = result.latest?.version;
+    final notifier = _notifier;
+    if (!result.updateAvailable || latest == null || notifier == null) return;
+    if (device.notifiedVersion == latest) return;
+    try {
+      await notifier.notifyFirmwareUpdate(
+        address: device.address,
+        deviceName: device.displayName,
+        latestVersion: latest,
+        installedVersion: result.installedVersion,
+      );
+      await _store.saveNotifiedVersion(device.address, latest);
+    } on Exception catch (e) {
+      debugPrint('Could not show notification: $e');
+    }
   }
 }

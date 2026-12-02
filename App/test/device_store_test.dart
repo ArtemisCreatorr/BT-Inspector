@@ -1,6 +1,11 @@
 import 'package:bt_inspector/bluetooth/bt_device.dart';
 import 'package:bt_inspector/storage/device_store.dart';
+
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'test_store.dart';
 
@@ -57,5 +62,42 @@ void main() {
 
     await store.delete('old');
     expect(store.devices.map((d) => d.address), ['new']);
+  });
+
+  test('upgrades a version 1 database without losing rows', () async {
+    final dir = await Directory.systemTemp.createTemp('bt_inspector_db');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = p.join(dir.path, 'devices.db');
+
+    final v1 = await databaseFactoryFfi.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 1,
+        onCreate: (db, _) => db.execute(
+          'CREATE TABLE devices (address TEXT PRIMARY KEY, name TEXT, '
+          'manufacturer TEXT, model TEXT, device_type TEXT, category TEXT, '
+          'firmware_version TEXT, battery_level INTEGER, '
+          'first_seen INTEGER NOT NULL, last_seen INTEGER NOT NULL, '
+          'last_connected INTEGER)',
+        ),
+      ),
+    );
+    await v1.insert('devices', {
+      'address': 'A',
+      'name': 'Old device',
+      'first_seen': 1,
+      'last_seen': 2,
+    });
+    await v1.close();
+
+    final upgraded = await DeviceStore.open(
+      factory: databaseFactoryFfi,
+      path: path,
+    );
+    addTearDown(upgraded.close);
+    await upgraded.saveNotifiedVersion('A', '1.0');
+
+    expect(upgraded.byAddress('A')!.name, 'Old device');
+    expect(upgraded.byAddress('A')!.notifiedVersion, '1.0');
   });
 }

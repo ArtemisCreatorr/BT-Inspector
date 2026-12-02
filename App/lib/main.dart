@@ -9,6 +9,7 @@ import 'firmware/firmware_controller.dart';
 import 'firmware/firmware_service.dart';
 import 'firmware/providers/providers.dart';
 import 'firmware/supabase_firmware_catalog.dart';
+import 'notifications/notification_service.dart';
 import 'permissions/permission_service.dart';
 import 'settings/settings_controller.dart';
 import 'storage/device_store.dart';
@@ -18,9 +19,12 @@ Future<void> main() async {
 
   final settings = SettingsController(await SharedPreferences.getInstance());
   final store = await DeviceStore.open();
+  final notifications = NotificationService();
+  await notifications.init();
+  const permissions = PermissionService();
   final devices = DevicesController(
     api: BluetoothApi(),
-    permissions: const PermissionService(),
+    permissions: permissions,
     store: store,
   );
   final catalog = SupabaseFirmwareCatalog(
@@ -30,6 +34,7 @@ Future<void> main() async {
   final firmware = FirmwareController(
     service: FirmwareService(createFirmwareProviders(catalog)),
     store: store,
+    notifier: notifications,
   );
 
   runApp(
@@ -38,6 +43,8 @@ Future<void> main() async {
       store: store,
       devices: devices,
       firmware: firmware,
+      notifications: notifications,
+      permissions: permissions,
     ),
   );
 

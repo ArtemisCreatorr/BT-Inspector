@@ -7,6 +7,7 @@ class SettingsController extends ChangeNotifier {
     : _themeMode = _parseThemeMode(_prefs.getString(_themeKey));
 
   static const _themeKey = 'theme_mode';
+  static const _notificationPromptKey = 'notification_prompt_shown';
 
   final SharedPreferences _prefs;
   ThemeMode _themeMode;
@@ -20,6 +21,13 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
     await _prefs.setString(_themeKey, mode.name);
   }
+
+  /// Whether the app already explained and asked for the notification permission.
+  bool get notificationPromptShown =>
+      _prefs.getBool(_notificationPromptKey) ?? false;
+
+  Future<void> markNotificationPromptShown() =>
+      _prefs.setBool(_notificationPromptKey, true);
 
   static ThemeMode _parseThemeMode(String? value) => ThemeMode.values
       .firstWhere((m) => m.name == value, orElse: () => ThemeMode.system);

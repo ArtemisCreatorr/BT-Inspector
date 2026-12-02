@@ -13,7 +13,7 @@ class DeviceStore extends ChangeNotifier {
   DeviceStore._(this._db);
 
   static const _fileName = 'devices.db';
-  static const _version = 2;
+  static const _version = 3;
   static const _table = 'devices';
 
   final Database _db;
@@ -70,6 +70,10 @@ class DeviceStore extends ChangeNotifier {
       await db.execute(
         'ALTER TABLE $_table ADD COLUMN firmware_checked_at INTEGER',
       );
+    }
+    if (from < 3) {
+      // Firmware version the user was last notified about (FR-04).
+      await db.execute('ALTER TABLE $_table ADD COLUMN notified_version TEXT');
     }
   }
 
@@ -156,6 +160,17 @@ class DeviceStore extends ChangeNotifier {
         'latest_version': latestVersion,
         'firmware_checked_at': checkedAt.millisecondsSinceEpoch,
       },
+      where: 'address = ?',
+      whereArgs: [address],
+    );
+    await _reload();
+  }
+
+  /// Remembers that the user was notified about [version], so it is notified only once.
+  Future<void> saveNotifiedVersion(String address, String version) async {
+    await _db.update(
+      _table,
+      {'notified_version': version},
       where: 'address = ?',
       whereArgs: [address],
     );
