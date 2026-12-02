@@ -5,6 +5,7 @@ import '../bluetooth/bt_device.dart';
 import '../bluetooth/device_details.dart';
 import '../bluetooth/manufacturer_resolver.dart';
 import '../permissions/permission_service.dart';
+import '../storage/device_store.dart';
 
 enum DevicesStatus {
   initial,
@@ -21,11 +22,15 @@ class DevicesController extends ChangeNotifier {
   DevicesController({
     required this._api,
     required this._permissions,
+    this._store,
     this._resolver = const ManufacturerResolver(),
   });
 
   final BluetoothApi _api;
   final PermissionService _permissions;
+
+  /// Saves every device that was seen (FR-05). Optional so the list also works without it.
+  final DeviceStore? _store;
   final ManufacturerResolver _resolver;
 
   DevicesStatus _status = DevicesStatus.initial;
@@ -57,7 +62,7 @@ class DevicesController extends ChangeNotifier {
     final details = _details[address];
     return _resolver.resolve(
       reported: details?.manufacturer,
-      name: deviceFor(address)?.name,
+      name: deviceFor(address)?.name ?? _store?.byAddress(address)?.name,
     );
   }
 
@@ -114,6 +119,7 @@ class DevicesController extends ChangeNotifier {
       _devices = _sorted(devices);
       _status = DevicesStatus.ready;
       _errorMessage = null;
+      await _persist((store) => store.saveSeen(devices));
     } on BluetoothApiException catch (e) {
       _status = switch (e.code) {
         'disabled' => DevicesStatus.bluetoothOff,
@@ -136,6 +142,15 @@ class DevicesController extends ChangeNotifier {
     try {
       final details = await _api.getDeviceDetails(address);
       _details[address] = details;
+      await _persist(
+        (store) => store.saveDetails(
+          address,
+          manufacturer: manufacturerFor(address)?.name,
+          model: details.model,
+          firmwareVersion: details.installedVersion,
+          batteryLevel: details.batteryLevel,
+        ),
+      );
       return details;
     } on BluetoothApiException catch (e) {
       _details[address] = DeviceDetails(gattError: e.code);
@@ -143,6 +158,17 @@ class DevicesController extends ChangeNotifier {
     } finally {
       _loadingDetails.remove(address);
       notifyListeners();
+    }
+  }
+
+  /// Storage problems must not break the live device list.
+  Future<void> _persist(Future<void> Function(DeviceStore store) write) async {
+    final store = _store;
+    if (store == null) return;
+    try {
+      await write(store);
+    } on Exception catch (e) {
+      debugPrint('Could not store devices: $e');
     }
   }
 

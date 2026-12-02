@@ -7,6 +7,7 @@ import 'package:bt_inspector/permissions/permission_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
+import 'test_store.dart';
 
 void main() {
   late FakeBluetoothApi api;
@@ -76,5 +77,27 @@ void main() {
       const ManufacturerInfo('Xiaomi', ManufacturerSource.device),
     );
     expect(controller.isLoadingDetails('X'), isFalse);
+  });
+
+  test('saves listed devices and read details in the history', () async {
+    final store = await openTestStore();
+    addTearDown(store.close);
+    controller = DevicesController(
+      api: api,
+      permissions: permissions,
+      store: store,
+    );
+    api.devices = const [
+      BtDevice(address: 'X', name: 'Xbox Wireless Controller'),
+    ];
+    api.details['X'] = const DeviceDetails(firmwareRevision: '5.17.3202.0');
+
+    await controller.init();
+    await controller.loadDetails('X');
+
+    final stored = store.byAddress('X')!;
+    expect(stored.name, 'Xbox Wireless Controller');
+    expect(stored.manufacturer, 'Microsoft');
+    expect(stored.firmwareVersion, '5.17.3202.0');
   });
 }

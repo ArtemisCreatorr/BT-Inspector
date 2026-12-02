@@ -495,6 +495,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System'**
   String get themeSystem;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No devices stored yet'**
+  String get historyEmpty;
+
+  /// No description provided for @historyEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every device that appears in the device list is saved here, so you can look it up later even when it is not connected.'**
+  String get historyEmptyHint;
+
+  /// No description provided for @firmwareShort.
+  ///
+  /// In en, this message translates to:
+  /// **'FW {version}'**
+  String firmwareShort(String version);
+
+  /// No description provided for @lastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen: {date}'**
+  String lastSeen(String date);
+
+  /// No description provided for @fieldFirstSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'First seen'**
+  String get fieldFirstSeen;
+
+  /// No description provided for @fieldLastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen'**
+  String get fieldLastSeen;
+
+  /// No description provided for @fieldLastConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Last connected'**
+  String get fieldLastConnected;
+
+  /// No description provided for @storedDataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This device is not paired at the moment. The values below were stored when it was last seen.'**
+  String get storedDataHint;
+
+  /// No description provided for @permissionHistoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices that were already stored stay visible in the history.'**
+  String get permissionHistoryHint;
+
+  /// No description provided for @deleteFromHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from history'**
+  String get deleteFromHistory;
+
+  /// No description provided for @deleteFromHistoryConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from the history?'**
+  String deleteFromHistoryConfirm(String name);
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get delete;
 }
 
 class _AppLocalizationsDelegate

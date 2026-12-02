@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../../devices/devices_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../permissions/permission_service.dart';
-import '../settings/settings_screen.dart';
+import '../widgets/settings_button.dart';
 import '../widgets/status_view.dart';
 import 'device_detail_screen.dart';
 import 'device_tile.dart';
@@ -27,13 +27,7 @@ class DevicesScreen extends StatelessWidget {
             onPressed: controller.isRefreshing ? null : controller.refresh,
             icon: const Icon(Icons.refresh),
           ),
-          IconButton(
-            tooltip: l10n.settingsTitle,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-            ),
-            icon: const Icon(Icons.settings_outlined),
-          ),
+          const SettingsButton(),
         ],
         bottom: controller.isRefreshing && controller.devices.isNotEmpty
             ? const PreferredSize(
@@ -146,6 +140,7 @@ class PermissionExplanation extends StatelessWidget {
       message: [
         l10n.permissionExplanation,
         l10n.permissionDeniedConsequence,
+        l10n.permissionHistoryHint,
         if (permanentlyDenied) l10n.permissionPermanentlyDenied,
       ].join('\n\n'),
       actions: [

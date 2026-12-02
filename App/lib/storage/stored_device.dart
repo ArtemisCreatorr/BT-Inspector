@@ -1,0 +1,52 @@
+import '../bluetooth/bt_device.dart';
+
+/// A device the app has seen, as saved in SQLite (FR-05).
+class StoredDevice {
+  const StoredDevice({
+    required this.address,
+    this.name,
+    this.manufacturer,
+    this.model,
+    this.type = BtDeviceType.unknown,
+    this.category = DeviceCategory.unknown,
+    this.firmwareVersion,
+    this.batteryLevel,
+    required this.firstSeen,
+    required this.lastSeen,
+    this.lastConnected,
+  });
+
+  final String address;
+  final String? name;
+  final String? manufacturer;
+  final String? model;
+  final BtDeviceType type;
+  final DeviceCategory category;
+
+  /// Last firmware version read from the device.
+  final String? firmwareVersion;
+  final int? batteryLevel;
+  final DateTime firstSeen;
+  final DateTime lastSeen;
+  final DateTime? lastConnected;
+
+  String get displayName =>
+      (name != null && name!.trim().isNotEmpty) ? name! : address;
+
+  factory StoredDevice.fromRow(Map<String, Object?> row) => StoredDevice(
+    address: row['address']! as String,
+    name: row['name'] as String?,
+    manufacturer: row['manufacturer'] as String?,
+    model: row['model'] as String?,
+    type: BtDeviceType.parse(row['device_type'] as String?),
+    category: DeviceCategory.parse(row['category'] as String?),
+    firmwareVersion: row['firmware_version'] as String?,
+    batteryLevel: row['battery_level'] as int?,
+    firstSeen: _date(row['first_seen'])!,
+    lastSeen: _date(row['last_seen'])!,
+    lastConnected: _date(row['last_connected']),
+  );
+
+  static DateTime? _date(Object? millis) =>
+      millis is int ? DateTime.fromMillisecondsSinceEpoch(millis) : null;
+}

@@ -7,23 +7,31 @@ import 'devices/devices_controller.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'permissions/permission_service.dart';
 import 'settings/settings_controller.dart';
-import 'ui/devices/devices_screen.dart';
+import 'storage/device_store.dart';
+import 'ui/home_screen.dart';
 import 'ui/theme.dart';
 
 class BtInspectorApp extends StatelessWidget {
-  const BtInspectorApp({super.key, required this.settings});
+  const BtInspectorApp({
+    super.key,
+    required this.settings,
+    required this.store,
+  });
 
   final SettingsController settings;
+  final DeviceStore store;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider.value(value: store),
         ChangeNotifierProvider(
           create: (_) => DevicesController(
             api: BluetoothApi(),
             permissions: const PermissionService(),
+            store: store,
           )..init(),
         ),
       ],
@@ -41,7 +49,7 @@ class BtInspectorApp extends StatelessWidget {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const _RefreshOnResume(child: DevicesScreen()),
+          home: const _RefreshOnResume(child: HomeScreen()),
         ),
       ),
     );

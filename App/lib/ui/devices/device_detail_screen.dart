@@ -6,10 +6,14 @@ import '../../bluetooth/device_details.dart';
 import '../../bluetooth/manufacturer_resolver.dart';
 import '../../devices/devices_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../storage/device_store.dart';
+import '../../storage/stored_device.dart';
+import '../formatting.dart';
 import '../labels.dart';
 import '../widgets/info_row.dart';
 
-/// FR-02: everything the device exposes. Reads battery and device information on open.
+/// FR-02: everything the device exposes. Reads battery and device information on open
+/// if the device is paired; otherwise shows the values stored in the history (FR-05).
 class DeviceDetailScreen extends StatefulWidget {
   const DeviceDetailScreen({super.key, required this.address});
 
@@ -24,8 +28,10 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        context.read<DevicesController>().loadDetails(widget.address);
+      if (!mounted) return;
+      final controller = context.read<DevicesController>();
+      if (controller.deviceFor(widget.address) != null) {
+        controller.loadDetails(widget.address);
       }
     });
   }
@@ -34,13 +40,15 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final controller = context.watch<DevicesController>();
+    final stored = context.watch<DeviceStore>().byAddress(widget.address);
     final device = controller.deviceFor(widget.address);
     final details = controller.detailsFor(widget.address);
     final loading = controller.isLoadingDetails(widget.address);
+    final title = device?.displayName ?? stored?.displayName;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(device?.displayName ?? l10n.deviceDetails),
+        title: Text(title ?? l10n.deviceDetails),
         actions: [
           IconButton(
             tooltip: l10n.readAgain,
@@ -49,6 +57,15 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
                 : () => controller.loadDetails(widget.address),
             icon: const Icon(Icons.refresh),
           ),
+          if (stored != null)
+            PopupMenuButton<void>(
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  onTap: () => _confirmDelete(stored),
+                  child: Text(l10n.deleteFromHistory),
+                ),
+              ],
+            ),
         ],
         bottom: loading
             ? const PreferredSize(
@@ -63,17 +80,59 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           if (loading) _Banner(text: l10n.readingDeviceData, loading: true),
           if (!loading && details?.gattError != null)
             _Banner(text: _gattMessage(l10n, details!.gattError!)),
+          if (device == null && stored != null && details == null)
+            _Banner(text: l10n.storedDataHint),
           _GeneralSection(
             address: widget.address,
             device: device,
-            manufacturer: controller.manufacturerFor(widget.address),
+            stored: stored,
+            manufacturer: _manufacturer(controller, stored),
           ),
-          _DeviceInfoSection(device: device, details: details),
+          _DeviceInfoSection(device: device, details: details, stored: stored),
+          if (stored != null) _HistorySection(stored: stored),
           _ServicesSection(device: device, details: details),
           const SizedBox(height: 24),
         ],
       ),
     );
+  }
+
+  ManufacturerInfo? _manufacturer(
+    DevicesController controller,
+    StoredDevice? stored,
+  ) {
+    final resolved = controller.manufacturerFor(widget.address);
+    if (resolved != null) return resolved;
+    final storedName = stored?.manufacturer;
+    return storedName == null
+        ? null
+        : ManufacturerInfo(storedName, ManufacturerSource.device);
+  }
+
+  Future<void> _confirmDelete(StoredDevice stored) async {
+    final l10n = AppLocalizations.of(context);
+    final store = context.read<DeviceStore>();
+    final navigator = Navigator.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(l10n.deleteFromHistoryConfirm(stored.displayName)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed ?? false) {
+      await store.delete(stored.address);
+      navigator.pop();
+    }
   }
 
   String _gattMessage(AppLocalizations l10n, String code) => switch (code) {
@@ -123,39 +182,42 @@ class _GeneralSection extends StatelessWidget {
   const _GeneralSection({
     required this.address,
     required this.device,
+    required this.stored,
     required this.manufacturer,
   });
 
   final String address;
   final BtDevice? device;
+  final StoredDevice? stored;
   final ManufacturerInfo? manufacturer;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final device = this.device;
+    final connected = device?.connected ?? false;
     return InfoSection(
       title: l10n.sectionGeneral,
       children: [
-        InfoRow(label: l10n.fieldName, value: device?.name),
+        InfoRow(label: l10n.fieldName, value: device?.name ?? stored?.name),
         if (device?.alias != null && device?.alias != device?.name)
           InfoRow(label: l10n.fieldAlias, value: device?.alias),
         InfoRow(label: l10n.fieldAddress, value: address),
-        InfoRow(label: l10n.fieldType, value: device?.type.label(l10n)),
-        InfoRow(label: l10n.fieldCategory, value: device?.category.label(l10n)),
+        InfoRow(
+          label: l10n.fieldType,
+          value: (device?.type ?? stored?.type)?.label(l10n),
+        ),
+        InfoRow(
+          label: l10n.fieldCategory,
+          value: (device?.category ?? stored?.category)?.label(l10n),
+        ),
         InfoRow(
           label: l10n.fieldConnection,
-          value: device == null
-              ? null
-              : (device.connected ? l10n.connected : l10n.notConnected),
-          trailing: device == null
-              ? null
-              : Icon(
-                  device.connected
-                      ? Icons.bluetooth_connected
-                      : Icons.bluetooth_disabled,
-                  size: 18,
-                ),
+          value: connected ? l10n.connected : l10n.notConnected,
+          trailing: Icon(
+            connected ? Icons.bluetooth_connected : Icons.bluetooth_disabled,
+            size: 18,
+          ),
         ),
         InfoRow(
           label: l10n.fieldManufacturer,
@@ -172,15 +234,21 @@ class _GeneralSection extends StatelessWidget {
 }
 
 class _DeviceInfoSection extends StatelessWidget {
-  const _DeviceInfoSection({required this.device, required this.details});
+  const _DeviceInfoSection({
+    required this.device,
+    required this.details,
+    required this.stored,
+  });
 
   final BtDevice? device;
   final DeviceDetails? details;
+  final StoredDevice? stored;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final battery = details?.batteryLevel ?? device?.batteryLevel;
+    final battery =
+        details?.batteryLevel ?? device?.batteryLevel ?? stored?.batteryLevel;
     return InfoSection(
       title: l10n.sectionDeviceInfo,
       children: [
@@ -189,11 +257,45 @@ class _DeviceInfoSection extends StatelessWidget {
           value: battery == null ? null : l10n.batteryPercent(battery),
           trailing: battery == null ? null : BatteryIcon(level: battery),
         ),
-        InfoRow(label: l10n.fieldModel, value: details?.model),
-        InfoRow(label: l10n.fieldFirmware, value: details?.firmwareRevision),
+        InfoRow(label: l10n.fieldModel, value: details?.model ?? stored?.model),
+        InfoRow(
+          label: l10n.fieldFirmware,
+          value: details?.firmwareRevision ?? stored?.firmwareVersion,
+        ),
         InfoRow(label: l10n.fieldSoftware, value: details?.softwareRevision),
         InfoRow(label: l10n.fieldHardware, value: details?.hardwareRevision),
         InfoRow(label: l10n.fieldSerial, value: details?.serialNumber),
+      ],
+    );
+  }
+}
+
+class _HistorySection extends StatelessWidget {
+  const _HistorySection({required this.stored});
+
+  final StoredDevice stored;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final lastConnected = stored.lastConnected;
+    return InfoSection(
+      title: l10n.historyTitle,
+      children: [
+        InfoRow(
+          label: l10n.fieldFirstSeen,
+          value: formatDateTime(context, stored.firstSeen),
+        ),
+        InfoRow(
+          label: l10n.fieldLastSeen,
+          value: formatDateTime(context, stored.lastSeen),
+        ),
+        InfoRow(
+          label: l10n.fieldLastConnected,
+          value: lastConnected == null
+              ? null
+              : formatDateTime(context, lastConnected),
+        ),
       ],
     );
   }

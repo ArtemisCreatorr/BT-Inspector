@@ -87,5 +87,40 @@
   "themeTitle": "Appearance",
   "themeLight": "Light",
   "themeDark": "Dark",
-  "themeSystem": "System"
+  "themeSystem": "System",
+  "historyTitle": "History",
+  "historyEmpty": "No devices stored yet",
+  "historyEmptyHint": "Every device that appears in the device list is saved here, so you can look it up later even when it is not connected.",
+  "firmwareShort": "FW {version}",
+  "@firmwareShort": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "lastSeen": "Last seen: {date}",
+  "@lastSeen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldFirstSeen": "First seen",
+  "fieldLastSeen": "Last seen",
+  "fieldLastConnected": "Last connected",
+  "storedDataHint": "This device is not paired at the moment. The values below were stored when it was last seen.",
+  "permissionHistoryHint": "Devices that were already stored stay visible in the history.",
+  "deleteFromHistory": "Remove from history",
+  "deleteFromHistoryConfirm": "Remove {name} from the history?",
+  "@deleteFromHistoryConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "delete": "Remove"
 }

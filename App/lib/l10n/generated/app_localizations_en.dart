@@ -222,4 +222,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeSystem => 'System';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get historyEmpty => 'No devices stored yet';
+
+  @override
+  String get historyEmptyHint =>
+      'Every device that appears in the device list is saved here, so you can look it up later even when it is not connected.';
+
+  @override
+  String firmwareShort(String version) {
+    return 'FW $version';
+  }
+
+  @override
+  String lastSeen(String date) {
+    return 'Last seen: $date';
+  }
+
+  @override
+  String get fieldFirstSeen => 'First seen';
+
+  @override
+  String get fieldLastSeen => 'Last seen';
+
+  @override
+  String get fieldLastConnected => 'Last connected';
+
+  @override
+  String get storedDataHint =>
+      'This device is not paired at the moment. The values below were stored when it was last seen.';
+
+  @override
+  String get permissionHistoryHint =>
+      'Devices that were already stored stay visible in the history.';
+
+  @override
+  String get deleteFromHistory => 'Remove from history';
+
+  @override
+  String deleteFromHistoryConfirm(String name) {
+    return 'Remove $name from the history?';
+  }
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Remove';
 }
