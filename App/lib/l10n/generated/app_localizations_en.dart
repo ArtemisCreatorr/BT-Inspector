@@ -460,4 +460,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lowBatteryThreshold => 'Warn below';
+
+  @override
+  String get export => 'Export history';
+
+  @override
+  String get exportCsv => 'Export as CSV';
+
+  @override
+  String get exportJson => 'Export as JSON';
+
+  @override
+  String get exportSubject => 'BT Inspector device history';
+
+  @override
+  String exportFailed(String message) {
+    return 'Export failed: $message';
+  }
 }

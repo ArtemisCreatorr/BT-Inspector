@@ -879,6 +879,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Warn below'**
   String get lowBatteryThreshold;
+
+  /// No description provided for @export.
+  ///
+  /// In en, this message translates to:
+  /// **'Export history'**
+  String get export;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export as CSV'**
+  String get exportCsv;
+
+  /// No description provided for @exportJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Export as JSON'**
+  String get exportJson;
+
+  /// No description provided for @exportSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'BT Inspector device history'**
+  String get exportSubject;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed: {message}'**
+  String exportFailed(String message);
 }
 
 class _AppLocalizationsDelegate

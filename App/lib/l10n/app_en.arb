@@ -252,5 +252,17 @@
       }
     }
   },
-  "lowBatteryThreshold": "Warn below"
+  "lowBatteryThreshold": "Warn below",
+  "export": "Export history",
+  "exportCsv": "Export as CSV",
+  "exportJson": "Export as JSON",
+  "exportSubject": "BT Inspector device history",
+  "exportFailed": "Export failed: {message}",
+  "@exportFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../devices/device_query.dart';
 import '../../devices/devices_controller.dart';
+import '../../export/export_service.dart';
+import '../../export/history_exporter.dart';
 import '../../firmware/firmware_controller.dart';
 import '../../firmware/firmware_service.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -46,6 +48,22 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 ? null
                 : () => _checkAll(context),
             icon: const Icon(Icons.system_update_alt),
+          ),
+          PopupMenuButton<ExportFormat>(
+            tooltip: l10n.export,
+            icon: const Icon(Icons.ios_share),
+            enabled: store.devices.isNotEmpty,
+            onSelected: (format) => _export(context, format),
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: ExportFormat.csv,
+                child: Text(l10n.exportCsv),
+              ),
+              PopupMenuItem(
+                value: ExportFormat.json,
+                child: Text(l10n.exportJson),
+              ),
+            ],
           ),
           const SettingsButton(),
         ],
@@ -113,6 +131,22 @@ class _HistoryScreenState extends State<HistoryScreen> {
         ),
       ],
     );
+  }
+
+  /// FR-13: exports the whole history, independent of the current filter.
+  Future<void> _export(BuildContext context, ExportFormat format) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final devices = context.read<DeviceStore>().devices;
+    try {
+      await const ExportService().exportAndShare(
+        devices,
+        format,
+        subject: l10n.exportSubject,
+      );
+    } on Exception catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.exportFailed('$e'))));
+    }
   }
 
   Future<void> _checkAll(BuildContext context) async {
