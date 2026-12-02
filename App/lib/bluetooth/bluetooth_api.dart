@@ -62,7 +62,8 @@ class BluetoothApi {
     return DeviceDetails.fromMap(map ?? const {});
   }
 
-  Future<void> openBluetoothSettings() => _invoke<void>('openBluetoothSettings');
+  Future<void> openBluetoothSettings() =>
+      _invoke<void>('openBluetoothSettings');
 
   Future<T?> _invoke<T>(String method, [Object? arguments]) async {
     try {

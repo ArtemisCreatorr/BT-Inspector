@@ -1,0 +1,500 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'BT Inspector'**
+  String get appTitle;
+
+  /// No description provided for @devicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get devicesTitle;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @notAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'not available'**
+  String get notAvailable;
+
+  /// No description provided for @connected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get connected;
+
+  /// No description provided for @notConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get notConnected;
+
+  /// No description provided for @noPairedDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'No paired devices found. Pair a device in the Android Bluetooth settings first.'**
+  String get noPairedDevices;
+
+  /// No description provided for @openBluetoothSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Bluetooth settings'**
+  String get openBluetoothSettings;
+
+  /// No description provided for @bluetoothOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth is turned off'**
+  String get bluetoothOff;
+
+  /// No description provided for @bluetoothOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Bluetooth to see your paired devices.'**
+  String get bluetoothOffHint;
+
+  /// No description provided for @bluetoothUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no Bluetooth adapter.'**
+  String get bluetoothUnavailable;
+
+  /// No description provided for @errorLoadingDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load devices: {message}'**
+  String errorLoadingDevices(String message);
+
+  /// No description provided for @permissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth permission needed'**
+  String get permissionTitle;
+
+  /// No description provided for @permissionExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'BT Inspector needs the \"Nearby devices\" permission to list your paired Bluetooth devices and to read their battery level and firmware version.'**
+  String get permissionExplanation;
+
+  /// No description provided for @permissionDeniedConsequence.
+  ///
+  /// In en, this message translates to:
+  /// **'If you deny it, the device list stays empty and no data can be read from your devices.'**
+  String get permissionDeniedConsequence;
+
+  /// No description provided for @grantPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant permission'**
+  String get grantPermission;
+
+  /// No description provided for @permissionPermanentlyDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'The permission was denied permanently. You can turn it on in the app settings.'**
+  String get permissionPermanentlyDenied;
+
+  /// No description provided for @openAppSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open app settings'**
+  String get openAppSettings;
+
+  /// No description provided for @deviceDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Device details'**
+  String get deviceDetails;
+
+  /// No description provided for @sectionGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get sectionGeneral;
+
+  /// No description provided for @sectionDeviceInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Device information'**
+  String get sectionDeviceInfo;
+
+  /// No description provided for @sectionServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get sectionServices;
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldName;
+
+  /// No description provided for @fieldAlias.
+  ///
+  /// In en, this message translates to:
+  /// **'Name in Android'**
+  String get fieldAlias;
+
+  /// No description provided for @fieldAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'MAC address'**
+  String get fieldAddress;
+
+  /// No description provided for @fieldType.
+  ///
+  /// In en, this message translates to:
+  /// **'Device type'**
+  String get fieldType;
+
+  /// No description provided for @fieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get fieldCategory;
+
+  /// No description provided for @fieldConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection state'**
+  String get fieldConnection;
+
+  /// No description provided for @fieldManufacturer.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get fieldManufacturer;
+
+  /// No description provided for @fieldBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery level'**
+  String get fieldBattery;
+
+  /// No description provided for @fieldModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get fieldModel;
+
+  /// No description provided for @fieldFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware version'**
+  String get fieldFirmware;
+
+  /// No description provided for @fieldSoftware.
+  ///
+  /// In en, this message translates to:
+  /// **'Software version'**
+  String get fieldSoftware;
+
+  /// No description provided for @fieldHardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware revision'**
+  String get fieldHardware;
+
+  /// No description provided for @fieldSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'Serial number'**
+  String get fieldSerial;
+
+  /// No description provided for @batteryPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} %'**
+  String batteryPercent(int level);
+
+  /// No description provided for @manufacturerFromDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'reported by the device'**
+  String get manufacturerFromDevice;
+
+  /// No description provided for @manufacturerFromName.
+  ///
+  /// In en, this message translates to:
+  /// **'derived from the device name'**
+  String get manufacturerFromName;
+
+  /// No description provided for @readingDeviceData.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading device data…'**
+  String get readingDeviceData;
+
+  /// No description provided for @readAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Read again'**
+  String get readAgain;
+
+  /// No description provided for @gattNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic Bluetooth device: battery and firmware are only shown if the device reports them to Android.'**
+  String get gattNotSupported;
+
+  /// No description provided for @gattTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The device did not answer in time. Make sure it is switched on and nearby.'**
+  String get gattTimeout;
+
+  /// No description provided for @gattFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read all data over Bluetooth Low Energy ({code}).'**
+  String gattFailed(String code);
+
+  /// No description provided for @noServices.
+  ///
+  /// In en, this message translates to:
+  /// **'No services known'**
+  String get noServices;
+
+  /// No description provided for @typeClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get typeClassic;
+
+  /// No description provided for @typeLe.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth Low Energy'**
+  String get typeLe;
+
+  /// No description provided for @typeDual.
+  ///
+  /// In en, this message translates to:
+  /// **'Dual mode (Classic + LE)'**
+  String get typeDual;
+
+  /// No description provided for @typeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get typeUnknown;
+
+  /// No description provided for @categoryAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get categoryAudio;
+
+  /// No description provided for @categoryComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Computer'**
+  String get categoryComputer;
+
+  /// No description provided for @categoryPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get categoryPhone;
+
+  /// No description provided for @categoryWearable.
+  ///
+  /// In en, this message translates to:
+  /// **'Wearable'**
+  String get categoryWearable;
+
+  /// No description provided for @categoryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get categoryHealth;
+
+  /// No description provided for @categoryImaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging'**
+  String get categoryImaging;
+
+  /// No description provided for @categoryToy.
+  ///
+  /// In en, this message translates to:
+  /// **'Toy'**
+  String get categoryToy;
+
+  /// No description provided for @categoryNetworking.
+  ///
+  /// In en, this message translates to:
+  /// **'Networking'**
+  String get categoryNetworking;
+
+  /// No description provided for @categoryGamepad.
+  ///
+  /// In en, this message translates to:
+  /// **'Game controller'**
+  String get categoryGamepad;
+
+  /// No description provided for @categoryKeyboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard'**
+  String get categoryKeyboard;
+
+  /// No description provided for @categoryMouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Mouse'**
+  String get categoryMouse;
+
+  /// No description provided for @categoryPeripheral.
+  ///
+  /// In en, this message translates to:
+  /// **'Input device'**
+  String get categoryPeripheral;
+
+  /// No description provided for @categoryUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get categoryUnknown;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

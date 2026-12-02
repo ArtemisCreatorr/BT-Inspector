@@ -1,0 +1,210 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'BT Inspector';
+
+  @override
+  String get devicesTitle => 'Devices';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get notAvailable => 'not available';
+
+  @override
+  String get connected => 'Connected';
+
+  @override
+  String get notConnected => 'Not connected';
+
+  @override
+  String get noPairedDevices =>
+      'No paired devices found. Pair a device in the Android Bluetooth settings first.';
+
+  @override
+  String get openBluetoothSettings => 'Open Bluetooth settings';
+
+  @override
+  String get bluetoothOff => 'Bluetooth is turned off';
+
+  @override
+  String get bluetoothOffHint =>
+      'Turn on Bluetooth to see your paired devices.';
+
+  @override
+  String get bluetoothUnavailable => 'This phone has no Bluetooth adapter.';
+
+  @override
+  String errorLoadingDevices(String message) {
+    return 'Could not load devices: $message';
+  }
+
+  @override
+  String get permissionTitle => 'Bluetooth permission needed';
+
+  @override
+  String get permissionExplanation =>
+      'BT Inspector needs the \"Nearby devices\" permission to list your paired Bluetooth devices and to read their battery level and firmware version.';
+
+  @override
+  String get permissionDeniedConsequence =>
+      'If you deny it, the device list stays empty and no data can be read from your devices.';
+
+  @override
+  String get grantPermission => 'Grant permission';
+
+  @override
+  String get permissionPermanentlyDenied =>
+      'The permission was denied permanently. You can turn it on in the app settings.';
+
+  @override
+  String get openAppSettings => 'Open app settings';
+
+  @override
+  String get deviceDetails => 'Device details';
+
+  @override
+  String get sectionGeneral => 'General';
+
+  @override
+  String get sectionDeviceInfo => 'Device information';
+
+  @override
+  String get sectionServices => 'Services';
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldAlias => 'Name in Android';
+
+  @override
+  String get fieldAddress => 'MAC address';
+
+  @override
+  String get fieldType => 'Device type';
+
+  @override
+  String get fieldCategory => 'Category';
+
+  @override
+  String get fieldConnection => 'Connection state';
+
+  @override
+  String get fieldManufacturer => 'Manufacturer';
+
+  @override
+  String get fieldBattery => 'Battery level';
+
+  @override
+  String get fieldModel => 'Model';
+
+  @override
+  String get fieldFirmware => 'Firmware version';
+
+  @override
+  String get fieldSoftware => 'Software version';
+
+  @override
+  String get fieldHardware => 'Hardware revision';
+
+  @override
+  String get fieldSerial => 'Serial number';
+
+  @override
+  String batteryPercent(int level) {
+    return '$level %';
+  }
+
+  @override
+  String get manufacturerFromDevice => 'reported by the device';
+
+  @override
+  String get manufacturerFromName => 'derived from the device name';
+
+  @override
+  String get readingDeviceData => 'Reading device data…';
+
+  @override
+  String get readAgain => 'Read again';
+
+  @override
+  String get gattNotSupported =>
+      'Classic Bluetooth device: battery and firmware are only shown if the device reports them to Android.';
+
+  @override
+  String get gattTimeout =>
+      'The device did not answer in time. Make sure it is switched on and nearby.';
+
+  @override
+  String gattFailed(String code) {
+    return 'Could not read all data over Bluetooth Low Energy ($code).';
+  }
+
+  @override
+  String get noServices => 'No services known';
+
+  @override
+  String get typeClassic => 'Classic';
+
+  @override
+  String get typeLe => 'Bluetooth Low Energy';
+
+  @override
+  String get typeDual => 'Dual mode (Classic + LE)';
+
+  @override
+  String get typeUnknown => 'Unknown';
+
+  @override
+  String get categoryAudio => 'Audio';
+
+  @override
+  String get categoryComputer => 'Computer';
+
+  @override
+  String get categoryPhone => 'Phone';
+
+  @override
+  String get categoryWearable => 'Wearable';
+
+  @override
+  String get categoryHealth => 'Health';
+
+  @override
+  String get categoryImaging => 'Imaging';
+
+  @override
+  String get categoryToy => 'Toy';
+
+  @override
+  String get categoryNetworking => 'Networking';
+
+  @override
+  String get categoryGamepad => 'Game controller';
+
+  @override
+  String get categoryKeyboard => 'Keyboard';
+
+  @override
+  String get categoryMouse => 'Mouse';
+
+  @override
+  String get categoryPeripheral => 'Input device';
+
+  @override
+  String get categoryUnknown => 'Other';
+}
