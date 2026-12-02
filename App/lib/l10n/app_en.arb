@@ -122,5 +122,54 @@
     }
   },
   "cancel": "Cancel",
-  "delete": "Remove"
+  "delete": "Remove",
+  "sectionFirmware": "Firmware",
+  "fieldInstalledVersion": "Installed version",
+  "fieldLatestVersion": "Latest version",
+  "fieldReleaseDate": "Released",
+  "fieldLastCheck": "Last check",
+  "checkForUpdates": "Check for updates",
+  "checkAllForUpdates": "Check all devices for updates",
+  "enterVersionManually": "Enter installed version",
+  "enterVersionHint": "e.g. 1.2.0 – you find it in the manufacturer app",
+  "save": "Save",
+  "firmwareUpToDate": "Up to date",
+  "firmwareUpdateAvailable": "Update available: {version}",
+  "@firmwareUpdateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "firmwareUnsupported": "Manufacturer not supported. Supported: {list}",
+  "@firmwareUnsupported": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "firmwareUnknownManufacturer": "Manufacturer unknown, so the firmware cannot be checked.",
+  "firmwareUnknownInstalled": "The device does not report its firmware version. Enter it to compare.",
+  "firmwareNoCatalogEntry": "No firmware information for this model yet.",
+  "firmwareOffline": "No internet connection. The firmware check is unavailable, but the device list and history keep working.",
+  "firmwareNotConfigured": "The firmware database is not configured in this build.",
+  "firmwareError": "Firmware check failed: {message}",
+  "@firmwareError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "firmwareNotChecked": "Not checked yet",
+  "firmwareCheckDone": "Firmware check finished: {count, plural, =0{no updates available} =1{1 update available} other{{count} updates available}}.",
+  "@firmwareCheckDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

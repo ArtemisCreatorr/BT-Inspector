@@ -8,6 +8,7 @@ import '../../devices/devices_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../storage/device_store.dart';
 import '../../storage/stored_device.dart';
+import '../firmware/firmware_section.dart';
 import '../formatting.dart';
 import '../labels.dart';
 import '../widgets/info_row.dart';
@@ -89,6 +90,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
             manufacturer: _manufacturer(controller, stored),
           ),
           _DeviceInfoSection(device: device, details: details, stored: stored),
+          FirmwareSection(address: widget.address),
           if (stored != null) _HistorySection(stored: stored),
           _ServicesSection(device: device, details: details),
           const SizedBox(height: 24),

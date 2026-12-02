@@ -2,12 +2,46 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'bluetooth/bluetooth_api.dart';
+import 'config.dart';
+import 'devices/devices_controller.dart';
+import 'firmware/firmware_controller.dart';
+import 'firmware/firmware_service.dart';
+import 'firmware/providers/providers.dart';
+import 'firmware/supabase_firmware_catalog.dart';
+import 'permissions/permission_service.dart';
 import 'settings/settings_controller.dart';
 import 'storage/device_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   final settings = SettingsController(await SharedPreferences.getInstance());
   final store = await DeviceStore.open();
-  runApp(BtInspectorApp(settings: settings, store: store));
+  final devices = DevicesController(
+    api: BluetoothApi(),
+    permissions: const PermissionService(),
+    store: store,
+  );
+  final catalog = SupabaseFirmwareCatalog(
+    baseUrl: AppConfig.supabaseUrl,
+    anonKey: AppConfig.supabaseAnonKey,
+  );
+  final firmware = FirmwareController(
+    service: FirmwareService(createFirmwareProviders(catalog)),
+    store: store,
+  );
+
+  runApp(
+    BtInspectorApp(
+      settings: settings,
+      store: store,
+      devices: devices,
+      firmware: firmware,
+    ),
+  );
+
+  // Load the paired devices, then check the stored devices for new firmware once per start.
+  await devices.init();
+  await firmware.checkAll();
 }

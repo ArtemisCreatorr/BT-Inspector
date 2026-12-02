@@ -273,4 +273,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete => 'Remove';
+
+  @override
+  String get sectionFirmware => 'Firmware';
+
+  @override
+  String get fieldInstalledVersion => 'Installed version';
+
+  @override
+  String get fieldLatestVersion => 'Latest version';
+
+  @override
+  String get fieldReleaseDate => 'Released';
+
+  @override
+  String get fieldLastCheck => 'Last check';
+
+  @override
+  String get checkForUpdates => 'Check for updates';
+
+  @override
+  String get checkAllForUpdates => 'Check all devices for updates';
+
+  @override
+  String get enterVersionManually => 'Enter installed version';
+
+  @override
+  String get enterVersionHint =>
+      'e.g. 1.2.0 – you find it in the manufacturer app';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get firmwareUpToDate => 'Up to date';
+
+  @override
+  String firmwareUpdateAvailable(String version) {
+    return 'Update available: $version';
+  }
+
+  @override
+  String firmwareUnsupported(String list) {
+    return 'Manufacturer not supported. Supported: $list';
+  }
+
+  @override
+  String get firmwareUnknownManufacturer =>
+      'Manufacturer unknown, so the firmware cannot be checked.';
+
+  @override
+  String get firmwareUnknownInstalled =>
+      'The device does not report its firmware version. Enter it to compare.';
+
+  @override
+  String get firmwareNoCatalogEntry =>
+      'No firmware information for this model yet.';
+
+  @override
+  String get firmwareOffline =>
+      'No internet connection. The firmware check is unavailable, but the device list and history keep working.';
+
+  @override
+  String get firmwareNotConfigured =>
+      'The firmware database is not configured in this build.';
+
+  @override
+  String firmwareError(String message) {
+    return 'Firmware check failed: $message';
+  }
+
+  @override
+  String get firmwareNotChecked => 'Not checked yet';
+
+  @override
+  String firmwareCheckDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count updates available',
+      one: '1 update available',
+      zero: 'no updates available',
+    );
+    return 'Firmware check finished: $_temp0.';
+  }
 }

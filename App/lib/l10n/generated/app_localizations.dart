@@ -579,6 +579,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove'**
   String get delete;
+
+  /// No description provided for @sectionFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware'**
+  String get sectionFirmware;
+
+  /// No description provided for @fieldInstalledVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed version'**
+  String get fieldInstalledVersion;
+
+  /// No description provided for @fieldLatestVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest version'**
+  String get fieldLatestVersion;
+
+  /// No description provided for @fieldReleaseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Released'**
+  String get fieldReleaseDate;
+
+  /// No description provided for @fieldLastCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Last check'**
+  String get fieldLastCheck;
+
+  /// No description provided for @checkForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get checkForUpdates;
+
+  /// No description provided for @checkAllForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check all devices for updates'**
+  String get checkAllForUpdates;
+
+  /// No description provided for @enterVersionManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter installed version'**
+  String get enterVersionManually;
+
+  /// No description provided for @enterVersionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 1.2.0 – you find it in the manufacturer app'**
+  String get enterVersionHint;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @firmwareUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get firmwareUpToDate;
+
+  /// No description provided for @firmwareUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available: {version}'**
+  String firmwareUpdateAvailable(String version);
+
+  /// No description provided for @firmwareUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer not supported. Supported: {list}'**
+  String firmwareUnsupported(String list);
+
+  /// No description provided for @firmwareUnknownManufacturer.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer unknown, so the firmware cannot be checked.'**
+  String get firmwareUnknownManufacturer;
+
+  /// No description provided for @firmwareUnknownInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'The device does not report its firmware version. Enter it to compare.'**
+  String get firmwareUnknownInstalled;
+
+  /// No description provided for @firmwareNoCatalogEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'No firmware information for this model yet.'**
+  String get firmwareNoCatalogEntry;
+
+  /// No description provided for @firmwareOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. The firmware check is unavailable, but the device list and history keep working.'**
+  String get firmwareOffline;
+
+  /// No description provided for @firmwareNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'The firmware database is not configured in this build.'**
+  String get firmwareNotConfigured;
+
+  /// No description provided for @firmwareError.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware check failed: {message}'**
+  String firmwareError(String message);
+
+  /// No description provided for @firmwareNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet'**
+  String get firmwareNotChecked;
+
+  /// No description provided for @firmwareCheckDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware check finished: {count, plural, =0{no updates available} =1{1 update available} other{{count} updates available}}.'**
+  String firmwareCheckDone(int count);
 }
 
 class _AppLocalizationsDelegate

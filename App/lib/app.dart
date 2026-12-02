@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
-import 'bluetooth/bluetooth_api.dart';
 import 'devices/devices_controller.dart';
+import 'firmware/firmware_controller.dart';
 import 'l10n/generated/app_localizations.dart';
-import 'permissions/permission_service.dart';
 import 'settings/settings_controller.dart';
 import 'storage/device_store.dart';
 import 'ui/home_screen.dart';
@@ -16,10 +15,14 @@ class BtInspectorApp extends StatelessWidget {
     super.key,
     required this.settings,
     required this.store,
+    required this.devices,
+    required this.firmware,
   });
 
   final SettingsController settings;
   final DeviceStore store;
+  final DevicesController devices;
+  final FirmwareController firmware;
 
   @override
   Widget build(BuildContext context) {
@@ -27,13 +30,8 @@ class BtInspectorApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider.value(value: settings),
         ChangeNotifierProvider.value(value: store),
-        ChangeNotifierProvider(
-          create: (_) => DevicesController(
-            api: BluetoothApi(),
-            permissions: const PermissionService(),
-            store: store,
-          )..init(),
-        ),
+        ChangeNotifierProvider.value(value: devices),
+        ChangeNotifierProvider.value(value: firmware),
       ],
       child: Consumer<SettingsController>(
         builder: (context, settings, _) => MaterialApp(

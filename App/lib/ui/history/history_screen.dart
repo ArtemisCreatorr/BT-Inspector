@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../devices/devices_controller.dart';
+import '../../firmware/firmware_controller.dart';
+import '../../firmware/firmware_service.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../storage/device_store.dart';
 import '../../storage/stored_device.dart';
 import '../devices/device_detail_screen.dart';
+import '../firmware/firmware_section.dart';
 import '../formatting.dart';
 import '../labels.dart';
 import '../widgets/settings_button.dart';
@@ -20,11 +23,27 @@ class HistoryScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final store = context.watch<DeviceStore>();
     final live = context.watch<DevicesController>();
+    final firmware = context.watch<FirmwareController>();
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.historyTitle),
-        actions: const [SettingsButton()],
+        actions: [
+          IconButton(
+            tooltip: l10n.checkAllForUpdates,
+            onPressed: firmware.isCheckingAll || store.devices.isEmpty
+                ? null
+                : () => _checkAll(context),
+            icon: const Icon(Icons.system_update_alt),
+          ),
+          const SettingsButton(),
+        ],
+        bottom: firmware.isCheckingAll
+            ? const PreferredSize(
+                preferredSize: Size.fromHeight(4),
+                child: LinearProgressIndicator(),
+              )
+            : null,
       ),
       body: store.devices.isEmpty
           ? StatusView(
@@ -40,18 +59,39 @@ class HistoryScreen extends StatelessWidget {
                 return _HistoryTile(
                   device: device,
                   connected: live.deviceFor(device.address)?.connected ?? false,
+                  firmwareStatus: firmware.statusFor(device.address),
                 );
               },
             ),
     );
   }
+
+  Future<void> _checkAll(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final results = await context.read<FirmwareController>().checkAll();
+    final offline = results.any((r) => r.status == FirmwareStatus.offline);
+    final updates = results.where((r) => r.updateAvailable).length;
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          offline ? l10n.firmwareOffline : l10n.firmwareCheckDone(updates),
+        ),
+      ),
+    );
+  }
 }
 
 class _HistoryTile extends StatelessWidget {
-  const _HistoryTile({required this.device, required this.connected});
+  const _HistoryTile({
+    required this.device,
+    required this.connected,
+    required this.firmwareStatus,
+  });
 
   final StoredDevice device;
   final bool connected;
+  final FirmwareStatus? firmwareStatus;
 
   @override
   Widget build(BuildContext context) {
@@ -88,9 +128,23 @@ class _HistoryTile extends StatelessWidget {
           '$details\n${l10n.lastSeen(formatDateTime(context, device.lastSeen))}',
         ),
         isThreeLine: true,
-        trailing: connected
-            ? Icon(Icons.bluetooth_connected, color: Colors.green.shade600)
-            : null,
+        trailing: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (connected)
+              Icon(Icons.bluetooth_connected, color: Colors.green.shade600),
+            if (firmwareStatus == FirmwareStatus.updateAvailable)
+              Tooltip(
+                message: l10n.firmwareUpdateAvailable(
+                  device.latestVersion ?? '?',
+                ),
+                child: Icon(
+                  firmwareStatusIcon(firmwareStatus!),
+                  color: firmwareStatusColor(context, firmwareStatus!),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

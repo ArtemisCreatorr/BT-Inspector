@@ -14,6 +14,9 @@ class StoredDevice {
     required this.firstSeen,
     required this.lastSeen,
     this.lastConnected,
+    this.latestVersion,
+    this.firmwareStatus,
+    this.firmwareCheckedAt,
   });
 
   final String address;
@@ -30,6 +33,13 @@ class StoredDevice {
   final DateTime lastSeen;
   final DateTime? lastConnected;
 
+  /// Latest version known from the last firmware check.
+  final String? latestVersion;
+
+  /// Name of the `FirmwareStatus` of the last firmware check.
+  final String? firmwareStatus;
+  final DateTime? firmwareCheckedAt;
+
   String get displayName =>
       (name != null && name!.trim().isNotEmpty) ? name! : address;
 
@@ -45,6 +55,9 @@ class StoredDevice {
     firstSeen: _date(row['first_seen'])!,
     lastSeen: _date(row['last_seen'])!,
     lastConnected: _date(row['last_connected']),
+    latestVersion: row['latest_version'] as String?,
+    firmwareStatus: row['firmware_status'] as String?,
+    firmwareCheckedAt: _date(row['firmware_checked_at']),
   );
 
   static DateTime? _date(Object? millis) =>

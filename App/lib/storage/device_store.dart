@@ -13,7 +13,7 @@ class DeviceStore extends ChangeNotifier {
   DeviceStore._(this._db);
 
   static const _fileName = 'devices.db';
-  static const _version = 1;
+  static const _version = 2;
   static const _table = 'devices';
 
   final Database _db;
@@ -62,7 +62,16 @@ class DeviceStore extends ChangeNotifier {
   }
 
   /// Schema changes of later versions go here, one `if (from < n)` block per version.
-  static Future<void> _onUpgrade(Database db, int from, int to) async {}
+  static Future<void> _onUpgrade(Database db, int from, int to) async {
+    if (from < 2) {
+      // Result of the last firmware check (FR-03).
+      await db.execute('ALTER TABLE $_table ADD COLUMN latest_version TEXT');
+      await db.execute('ALTER TABLE $_table ADD COLUMN firmware_status TEXT');
+      await db.execute(
+        'ALTER TABLE $_table ADD COLUMN firmware_checked_at INTEGER',
+      );
+    }
+  }
 
   StoredDevice? byAddress(String address) {
     for (final device in _devices) {
@@ -127,6 +136,26 @@ class DeviceStore extends ChangeNotifier {
     await _db.update(
       _table,
       values,
+      where: 'address = ?',
+      whereArgs: [address],
+    );
+    await _reload();
+  }
+
+  /// Remembers the result of a firmware check.
+  Future<void> saveFirmwareCheck(
+    String address, {
+    required String status,
+    String? latestVersion,
+    required DateTime checkedAt,
+  }) async {
+    await _db.update(
+      _table,
+      {
+        'firmware_status': status,
+        'latest_version': latestVersion,
+        'firmware_checked_at': checkedAt.millisecondsSinceEpoch,
+      },
       where: 'address = ?',
       whereArgs: [address],
     );
