@@ -13,13 +13,13 @@ class DeviceStore extends ChangeNotifier {
   DeviceStore._(this._db);
 
   static const _fileName = 'devices.db';
-  static const _version = 3;
+  static const _version = 4;
   static const _table = 'devices';
 
   final Database _db;
   List<StoredDevice> _devices = const [];
 
-  /// All stored devices, most recently seen first.
+  /// All stored devices, favourites first, then most recently seen first.
   List<StoredDevice> get devices => _devices;
 
   static Future<DeviceStore> open({
@@ -74,6 +74,13 @@ class DeviceStore extends ChangeNotifier {
     if (from < 3) {
       // Firmware version the user was last notified about (FR-04).
       await db.execute('ALTER TABLE $_table ADD COLUMN notified_version TEXT');
+    }
+    if (from < 4) {
+      // Custom name and favourites (FR-07).
+      await db.execute('ALTER TABLE $_table ADD COLUMN custom_name TEXT');
+      await db.execute(
+        'ALTER TABLE $_table ADD COLUMN is_favorite INTEGER NOT NULL DEFAULT 0',
+      );
     }
   }
 
@@ -177,6 +184,28 @@ class DeviceStore extends ChangeNotifier {
     await _reload();
   }
 
+  /// FR-07: a name chosen by the user; null or empty restores the device name.
+  Future<void> setCustomName(String address, String? name) async {
+    await _db.update(
+      _table,
+      {'custom_name': _nonEmpty(name)},
+      where: 'address = ?',
+      whereArgs: [address],
+    );
+    await _reload();
+  }
+
+  /// FR-07: favourites are listed on top.
+  Future<void> setFavorite(String address, bool favorite) async {
+    await _db.update(
+      _table,
+      {'is_favorite': favorite ? 1 : 0},
+      where: 'address = ?',
+      whereArgs: [address],
+    );
+    await _reload();
+  }
+
   Future<void> delete(String address) async {
     await _db.delete(_table, where: 'address = ?', whereArgs: [address]);
     await _reload();
@@ -185,7 +214,10 @@ class DeviceStore extends ChangeNotifier {
   Future<void> close() => _db.close();
 
   Future<void> _reload() async {
-    final rows = await _db.query(_table, orderBy: 'last_seen DESC');
+    final rows = await _db.query(
+      _table,
+      orderBy: 'is_favorite DESC, last_seen DESC',
+    );
     _devices = rows.map(StoredDevice.fromRow).toList(growable: false);
     notifyListeners();
   }

@@ -45,12 +45,26 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
     final device = controller.deviceFor(widget.address);
     final details = controller.detailsFor(widget.address);
     final loading = controller.isLoadingDetails(widget.address);
-    final title = device?.displayName ?? stored?.displayName;
+    final title =
+        stored?.customName ?? device?.displayName ?? stored?.displayName;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(title ?? l10n.deviceDetails),
         actions: [
+          if (stored != null)
+            IconButton(
+              tooltip: stored.isFavorite
+                  ? l10n.removeFavorite
+                  : l10n.addFavorite,
+              onPressed: () => context.read<DeviceStore>().setFavorite(
+                stored.address,
+                !stored.isFavorite,
+              ),
+              icon: stored.isFavorite
+                  ? const Icon(Icons.star, color: Colors.amber)
+                  : const Icon(Icons.star_border),
+            ),
           IconButton(
             tooltip: l10n.readAgain,
             onPressed: loading
@@ -61,6 +75,10 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
           if (stored != null)
             PopupMenuButton<void>(
               itemBuilder: (_) => [
+                PopupMenuItem(
+                  onTap: () => _rename(stored),
+                  child: Text(l10n.rename),
+                ),
                 PopupMenuItem(
                   onTap: () => _confirmDelete(stored),
                   child: Text(l10n.deleteFromHistory),
@@ -109,6 +127,40 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
     return storedName == null
         ? null
         : ManufacturerInfo(storedName, ManufacturerSource.device);
+  }
+
+  Future<void> _rename(StoredDevice stored) async {
+    final l10n = AppLocalizations.of(context);
+    final store = context.read<DeviceStore>();
+    final input = TextEditingController(text: stored.customName);
+    final name = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.rename),
+        content: TextField(
+          controller: input,
+          autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            hintText: stored.name ?? stored.address,
+            helperText: l10n.renameHint,
+          ),
+          onSubmitted: (value) => Navigator.pop(context, value),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, input.text),
+            child: Text(l10n.save),
+          ),
+        ],
+      ),
+    );
+    input.dispose();
+    if (name != null) await store.setCustomName(stored.address, name);
   }
 
   Future<void> _confirmDelete(StoredDevice stored) async {
@@ -201,6 +253,8 @@ class _GeneralSection extends StatelessWidget {
     return InfoSection(
       title: l10n.sectionGeneral,
       children: [
+        if (stored?.customName != null)
+          InfoRow(label: l10n.fieldCustomName, value: stored?.customName),
         InfoRow(label: l10n.fieldName, value: device?.name ?? stored?.name),
         if (device?.alias != null && device?.alias != device?.name)
           InfoRow(label: l10n.fieldAlias, value: device?.alias),

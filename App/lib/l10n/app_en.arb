@@ -205,5 +205,10 @@
   "notificationsAllowed": "Notifications are allowed.",
   "notificationsDenied": "Notifications are not allowed.",
   "allowNotifications": "Allow notifications",
-  "notNow": "Not now"
+  "notNow": "Not now",
+  "rename": "Rename",
+  "renameHint": "Leave empty to use the device name",
+  "fieldCustomName": "Your name for it",
+  "addFavorite": "Mark as favourite",
+  "removeFavorite": "Remove from favourites"
 }

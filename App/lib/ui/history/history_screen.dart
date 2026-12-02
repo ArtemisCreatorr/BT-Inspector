@@ -119,10 +119,20 @@ class _HistoryTile extends StatelessWidget {
               : scheme.onSurfaceVariant,
           child: Icon(device.category.icon),
         ),
-        title: Text(
-          device.displayName,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+        title: Row(
+          children: [
+            if (device.isFavorite) ...[
+              const Icon(Icons.star, size: 18, color: Colors.amber),
+              const SizedBox(width: 4),
+            ],
+            Expanded(
+              child: Text(
+                device.displayName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
         ),
         subtitle: Text(
           '$details\n${l10n.lastSeen(formatDateTime(context, device.lastSeen))}',

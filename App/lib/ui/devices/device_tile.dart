@@ -6,9 +6,19 @@ import '../labels.dart';
 
 /// List entry for a paired device: icon, name, address and a connection badge.
 class DeviceTile extends StatelessWidget {
-  const DeviceTile({super.key, required this.device, this.onTap});
+  const DeviceTile({
+    super.key,
+    required this.device,
+    this.customName,
+    this.favorite = false,
+    this.onTap,
+  });
 
   final BtDevice device;
+
+  /// Name given in the app (FR-07), shown instead of the device name.
+  final String? customName;
+  final bool favorite;
   final VoidCallback? onTap;
 
   @override
@@ -27,10 +37,20 @@ class DeviceTile extends StatelessWidget {
               : scheme.onSurfaceVariant,
           child: Icon(device.category.icon),
         ),
-        title: Text(
-          device.displayName,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+        title: Row(
+          children: [
+            if (favorite) ...[
+              const Icon(Icons.star, size: 18, color: Colors.amber),
+              const SizedBox(width: 4),
+            ],
+            Expanded(
+              child: Text(
+                customName ?? device.displayName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
         ),
         subtitle: Text(
           '${device.address} · ${device.category.label(l10n)}',

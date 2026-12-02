@@ -18,6 +18,8 @@ class StoredDevice {
     this.firmwareStatus,
     this.firmwareCheckedAt,
     this.notifiedVersion,
+    this.customName,
+    this.isFavorite = false,
   });
 
   final String address;
@@ -44,8 +46,16 @@ class StoredDevice {
   /// Firmware version the user was last notified about.
   final String? notifiedVersion;
 
-  String get displayName =>
-      (name != null && name!.trim().isNotEmpty) ? name! : address;
+  /// Name given by the user in the app (FR-07).
+  final String? customName;
+  final bool isFavorite;
+
+  String get displayName {
+    for (final candidate in [customName, name]) {
+      if (candidate != null && candidate.trim().isNotEmpty) return candidate;
+    }
+    return address;
+  }
 
   factory StoredDevice.fromRow(Map<String, Object?> row) => StoredDevice(
     address: row['address']! as String,
@@ -63,6 +73,8 @@ class StoredDevice {
     firmwareStatus: row['firmware_status'] as String?,
     firmwareCheckedAt: _date(row['firmware_checked_at']),
     notifiedVersion: row['notified_version'] as String?,
+    customName: row['custom_name'] as String?,
+    isFavorite: (row['is_favorite'] as int? ?? 0) == 1,
   );
 
   static DateTime? _date(Object? millis) =>

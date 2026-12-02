@@ -765,6 +765,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get notNow;
+
+  /// No description provided for @rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get rename;
+
+  /// No description provided for @renameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to use the device name'**
+  String get renameHint;
+
+  /// No description provided for @fieldCustomName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name for it'**
+  String get fieldCustomName;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as favourite'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get removeFavorite;
 }
 
 class _AppLocalizationsDelegate

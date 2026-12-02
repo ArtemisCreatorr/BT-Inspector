@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../bluetooth/bt_device.dart';
 import '../../devices/devices_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../permissions/permission_service.dart';
+import '../../storage/device_store.dart';
+import '../../storage/stored_device.dart';
 import '../widgets/settings_button.dart';
 import '../widgets/status_view.dart';
 import 'device_detail_screen.dart';
@@ -101,15 +104,21 @@ class _DevicesBody extends StatelessWidget {
             ],
           );
         }
+        final entries = _entries(
+          controller.devices,
+          context.watch<DeviceStore>(),
+        );
         return RefreshIndicator(
           onRefresh: controller.refresh,
           child: ListView.builder(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            itemCount: controller.devices.length,
+            itemCount: entries.length,
             itemBuilder: (context, index) {
-              final device = controller.devices[index];
+              final (device, stored) = entries[index];
               return DeviceTile(
                 device: device,
+                customName: stored?.customName,
+                favorite: stored?.isFavorite ?? false,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => DeviceDetailScreen(address: device.address),
@@ -121,6 +130,27 @@ class _DevicesBody extends StatelessWidget {
         );
     }
   }
+}
+
+/// Live devices with their stored data: favourites first (FR-07), then connected ones,
+/// then by name.
+List<(BtDevice, StoredDevice?)> _entries(
+  List<BtDevice> devices,
+  DeviceStore store,
+) {
+  final entries = [
+    for (final device in devices) (device, store.byAddress(device.address)),
+  ];
+  entries.sort((a, b) {
+    final favoriteA = a.$2?.isFavorite ?? false;
+    final favoriteB = b.$2?.isFavorite ?? false;
+    if (favoriteA != favoriteB) return favoriteA ? -1 : 1;
+    if (a.$1.connected != b.$1.connected) return a.$1.connected ? -1 : 1;
+    final nameA = a.$2?.displayName ?? a.$1.displayName;
+    final nameB = b.$2?.displayName ?? b.$1.displayName;
+    return nameA.toLowerCase().compareTo(nameB.toLowerCase());
+  });
+  return entries;
 }
 
 /// NFR-02: explains why the permission is needed and what happens without it.

@@ -100,4 +100,20 @@ void main() {
     expect(upgraded.byAddress('A')!.name, 'Old device');
     expect(upgraded.byAddress('A')!.notifiedVersion, '1.0');
   });
+
+  test('renames devices and lists favourites first (FR-07)', () async {
+    await store.saveSeen(const [
+      BtDevice(address: 'fav', name: 'Band'),
+    ], now: DateTime(2025));
+    await store.saveSeen(const [BtDevice(address: 'new')], now: DateTime(2026));
+
+    await store.setFavorite('fav', true);
+    await store.setCustomName('fav', '  My band ');
+
+    expect(store.devices.map((d) => d.address), ['fav', 'new']);
+    expect(store.byAddress('fav')!.displayName, 'My band');
+
+    await store.setCustomName('fav', '');
+    expect(store.byAddress('fav')!.displayName, 'Band');
+  });
 }

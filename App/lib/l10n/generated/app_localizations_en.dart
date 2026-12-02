@@ -395,4 +395,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notNow => 'Not now';
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String get renameHint => 'Leave empty to use the device name';
+
+  @override
+  String get fieldCustomName => 'Your name for it';
+
+  @override
+  String get addFavorite => 'Mark as favourite';
+
+  @override
+  String get removeFavorite => 'Remove from favourites';
 }
