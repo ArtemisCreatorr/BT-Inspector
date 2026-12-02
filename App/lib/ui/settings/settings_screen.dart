@@ -45,6 +45,33 @@ class SettingsScreen extends StatelessWidget {
           ),
           _SectionHeader(l10n.notificationsTitle),
           const NotificationPermissionTile(),
+          SwitchListTile(
+            secondary: const Icon(Icons.battery_alert_outlined),
+            title: Text(l10n.lowBatteryWarning),
+            subtitle: Text(
+              l10n.lowBatteryWarningHint(settings.lowBatteryThreshold),
+            ),
+            value: settings.lowBatteryWarning,
+            onChanged: settings.setLowBatteryWarning,
+          ),
+          ListTile(
+            enabled: settings.lowBatteryWarning,
+            leading: const SizedBox(),
+            title: Text(l10n.lowBatteryThreshold),
+            trailing: DropdownButton<int>(
+              value: settings.lowBatteryThreshold,
+              onChanged: settings.lowBatteryWarning
+                  ? (value) => settings.setLowBatteryThreshold(value!)
+                  : null,
+              items: [
+                for (final percent in SettingsController.lowBatteryThresholds)
+                  DropdownMenuItem(
+                    value: percent,
+                    child: Text(l10n.batteryPercent(percent)),
+                  ),
+              ],
+            ),
+          ),
         ],
       ),
     );

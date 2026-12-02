@@ -53,7 +53,12 @@ class DeviceTile extends StatelessWidget {
           ],
         ),
         subtitle: Text(
-          '${device.address} · ${device.category.label(l10n)}',
+          [
+            device.address,
+            device.category.label(l10n),
+            if (device.batteryLevel != null)
+              l10n.batteryPercent(device.batteryLevel!),
+          ].join(' · '),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),

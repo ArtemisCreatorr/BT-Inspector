@@ -9,6 +9,7 @@ import 'firmware/firmware_controller.dart';
 import 'firmware/firmware_service.dart';
 import 'firmware/providers/providers.dart';
 import 'firmware/supabase_firmware_catalog.dart';
+import 'notifications/low_battery_monitor.dart';
 import 'notifications/notification_service.dart';
 import 'permissions/permission_service.dart';
 import 'settings/settings_controller.dart';
@@ -17,7 +18,8 @@ import 'storage/device_store.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  final settings = SettingsController(await SharedPreferences.getInstance());
+  final prefs = await SharedPreferences.getInstance();
+  final settings = SettingsController(prefs);
   final store = await DeviceStore.open();
   final notifications = NotificationService();
   await notifications.init();
@@ -26,6 +28,11 @@ Future<void> main() async {
     api: BluetoothApi(),
     permissions: permissions,
     store: store,
+    batteryListener: LowBatteryMonitor(
+      notifier: notifications,
+      settings: settings,
+      prefs: prefs,
+    ),
   );
   final catalog = SupabaseFirmwareCatalog(
     baseUrl: AppConfig.supabaseUrl,

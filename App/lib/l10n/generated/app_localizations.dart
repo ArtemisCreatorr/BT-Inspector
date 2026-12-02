@@ -849,6 +849,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear filter'**
   String get clearFilter;
+
+  /// No description provided for @notificationBatteryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{device}: battery low'**
+  String notificationBatteryTitle(String device);
+
+  /// No description provided for @notificationBatteryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {level} % left. Charge it soon.'**
+  String notificationBatteryBody(int level);
+
+  /// No description provided for @lowBatteryWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Low battery warning'**
+  String get lowBatteryWarning;
+
+  /// No description provided for @lowBatteryWarningHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify when a device drops below {percent} %.'**
+  String lowBatteryWarningHint(int percent);
+
+  /// No description provided for @lowBatteryThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn below'**
+  String get lowBatteryThreshold;
 }
 
 class _AppLocalizationsDelegate

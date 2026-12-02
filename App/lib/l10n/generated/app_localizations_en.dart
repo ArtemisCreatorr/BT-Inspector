@@ -439,4 +439,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearFilter => 'Clear filter';
+
+  @override
+  String notificationBatteryTitle(String device) {
+    return '$device: battery low';
+  }
+
+  @override
+  String notificationBatteryBody(int level) {
+    return 'Only $level % left. Charge it soon.';
+  }
+
+  @override
+  String get lowBatteryWarning => 'Low battery warning';
+
+  @override
+  String lowBatteryWarningHint(int percent) {
+    return 'Notify when a device drops below $percent %.';
+  }
+
+  @override
+  String get lowBatteryThreshold => 'Warn below';
 }

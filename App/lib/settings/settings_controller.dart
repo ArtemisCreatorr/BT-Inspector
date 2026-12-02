@@ -8,6 +8,11 @@ class SettingsController extends ChangeNotifier {
 
   static const _themeKey = 'theme_mode';
   static const _notificationPromptKey = 'notification_prompt_shown';
+  static const _lowBatteryWarningKey = 'low_battery_warning';
+  static const _lowBatteryThresholdKey = 'low_battery_threshold';
+
+  /// Thresholds offered in the settings.
+  static const lowBatteryThresholds = [10, 15, 20, 30];
 
   final SharedPreferences _prefs;
   ThemeMode _themeMode;
@@ -28,6 +33,22 @@ class SettingsController extends ChangeNotifier {
 
   Future<void> markNotificationPromptShown() =>
       _prefs.setBool(_notificationPromptKey, true);
+
+  /// FR-11: whether to warn about low battery levels.
+  bool get lowBatteryWarning => _prefs.getBool(_lowBatteryWarningKey) ?? true;
+
+  Future<void> setLowBatteryWarning(bool enabled) async {
+    await _prefs.setBool(_lowBatteryWarningKey, enabled);
+    notifyListeners();
+  }
+
+  /// Battery level in percent below which the warning is shown.
+  int get lowBatteryThreshold => _prefs.getInt(_lowBatteryThresholdKey) ?? 20;
+
+  Future<void> setLowBatteryThreshold(int percent) async {
+    await _prefs.setInt(_lowBatteryThresholdKey, percent);
+    notifyListeners();
+  }
 
   static ThemeMode _parseThemeMode(String? value) => ThemeMode.values
       .firstWhere((m) => m.name == value, orElse: () => ThemeMode.system);

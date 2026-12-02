@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../l10n/generated/app_localizations.dart';
+import 'low_battery_monitor.dart';
 
 /// Something that can tell the user about new firmware (FR-04).
 abstract interface class FirmwareNotifier {
@@ -18,7 +19,7 @@ abstract interface class FirmwareNotifier {
 
 /// Local notifications via flutter_local_notifications. Tapping a notification opens the
 /// device: the device address is the payload and is published on [taps].
-class NotificationService implements FirmwareNotifier {
+class NotificationService implements FirmwareNotifier, LowBatteryNotifier {
   NotificationService({AppLocalizations Function()? localizations})
     : _localizations = localizations ?? _systemLocalizations;
 
@@ -28,6 +29,15 @@ class NotificationService implements FirmwareNotifier {
     channelDescription: 'New firmware for one of your Bluetooth devices',
     importance: Importance.defaultImportance,
     priority: Priority.defaultPriority,
+    icon: 'ic_notification',
+  );
+
+  static const _batteryChannel = AndroidNotificationDetails(
+    'low_battery',
+    'Low battery',
+    channelDescription: 'Battery of a Bluetooth device is running low',
+    importance: Importance.high,
+    priority: Priority.high,
     icon: 'ic_notification',
   );
 
@@ -86,6 +96,23 @@ class NotificationService implements FirmwareNotifier {
           ? l10n.notificationFirmwareBodyShort(latestVersion)
           : l10n.notificationFirmwareBody(latestVersion, installedVersion),
       notificationDetails: const NotificationDetails(android: _firmwareChannel),
+      payload: address,
+    );
+  }
+
+  @override
+  Future<void> notifyLowBattery({
+    required String address,
+    required String deviceName,
+    required int level,
+  }) async {
+    if (!_initialized) return;
+    final l10n = _localizations();
+    await _plugin.show(
+      id: _idFor('battery', address),
+      title: l10n.notificationBatteryTitle(deviceName),
+      body: l10n.notificationBatteryBody(level),
+      notificationDetails: const NotificationDetails(android: _batteryChannel),
       payload: address,
     );
   }

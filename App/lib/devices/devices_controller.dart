@@ -4,6 +4,7 @@ import '../bluetooth/bluetooth_api.dart';
 import '../bluetooth/bt_device.dart';
 import '../bluetooth/device_details.dart';
 import '../bluetooth/manufacturer_resolver.dart';
+import '../notifications/low_battery_monitor.dart';
 import '../permissions/permission_service.dart';
 import '../storage/device_store.dart';
 
@@ -23,6 +24,7 @@ class DevicesController extends ChangeNotifier {
     required this._api,
     required this._permissions,
     this._store,
+    this._batteryListener,
     this._resolver = const ManufacturerResolver(),
   });
 
@@ -31,6 +33,9 @@ class DevicesController extends ChangeNotifier {
 
   /// Saves every device that was seen (FR-05). Optional so the list also works without it.
   final DeviceStore? _store;
+
+  /// Gets every battery level that was read (FR-11).
+  final BatteryLevelListener? _batteryListener;
   final ManufacturerResolver _resolver;
 
   DevicesStatus _status = DevicesStatus.initial;
@@ -120,6 +125,9 @@ class DevicesController extends ChangeNotifier {
       _status = DevicesStatus.ready;
       _errorMessage = null;
       await _persist((store) => store.saveSeen(devices));
+      for (final device in devices) {
+        await _reportBattery(device.address, device.batteryLevel);
+      }
     } on BluetoothApiException catch (e) {
       _status = switch (e.code) {
         'disabled' => DevicesStatus.bluetoothOff,
@@ -151,6 +159,7 @@ class DevicesController extends ChangeNotifier {
           batteryLevel: details.batteryLevel,
         ),
       );
+      await _reportBattery(address, details.batteryLevel);
       return details;
     } on BluetoothApiException catch (e) {
       _details[address] = DeviceDetails(gattError: e.code);
@@ -159,6 +168,20 @@ class DevicesController extends ChangeNotifier {
       _loadingDetails.remove(address);
       notifyListeners();
     }
+  }
+
+  Future<void> _reportBattery(String address, int? level) async {
+    final listener = _batteryListener;
+    if (listener == null || level == null) return;
+    final name =
+        _store?.byAddress(address)?.displayName ??
+        deviceFor(address)?.displayName ??
+        address;
+    await listener.onBatteryLevel(
+      address: address,
+      deviceName: name,
+      level: level,
+    );
   }
 
   /// Storage problems must not break the live device list.

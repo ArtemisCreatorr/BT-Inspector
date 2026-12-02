@@ -226,5 +226,31 @@
   "sortType": "Type",
   "sortLastSeen": "Last seen",
   "noMatches": "No devices match your search or filter.",
-  "clearFilter": "Clear filter"
+  "clearFilter": "Clear filter",
+  "notificationBatteryTitle": "{device}: battery low",
+  "@notificationBatteryTitle": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationBatteryBody": "Only {level} % left. Charge it soon.",
+  "@notificationBatteryBody": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "lowBatteryWarning": "Low battery warning",
+  "lowBatteryWarningHint": "Notify when a device drops below {percent} %.",
+  "@lowBatteryWarningHint": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "lowBatteryThreshold": "Warn below"
 }
