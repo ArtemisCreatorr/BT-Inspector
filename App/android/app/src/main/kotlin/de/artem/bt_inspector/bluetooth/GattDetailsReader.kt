@@ -52,11 +52,19 @@ class GattDetailsReader(
 
     fun start(timeoutMs: Long) {
         mainHandler.postDelayed(timeoutRunnable, timeoutMs)
-        gatt = device.connectGatt(context, false, this, BluetoothDevice.TRANSPORT_LE)
-        if (gatt == null) finish("connect_failed")
+        val connection = device.connectGatt(context, false, this, BluetoothDevice.TRANSPORT_LE)
+        if (connection == null) {
+            finish("connect_failed")
+            return
+        }
+        gatt = connection
+        // A callback may already have finished the reader before connectGatt() returned.
+        if (finished.get()) runCatching { connection.close() }
     }
 
     override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
+        // Callbacks may arrive before connectGatt() returned; keep the handle so it is closed.
+        if (!finished.get()) this.gatt = gatt
         when {
             status != BluetoothGatt.GATT_SUCCESS -> finish("gatt_status_$status")
             newState == BluetoothProfile.STATE_CONNECTED -> {
