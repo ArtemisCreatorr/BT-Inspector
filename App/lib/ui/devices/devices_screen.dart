@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../devices/devices_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../permissions/permission_service.dart';
+import '../settings/settings_screen.dart';
 import '../widgets/status_view.dart';
 import 'device_detail_screen.dart';
 import 'device_tile.dart';
@@ -25,6 +26,13 @@ class DevicesScreen extends StatelessWidget {
             tooltip: l10n.refresh,
             onPressed: controller.isRefreshing ? null : controller.refresh,
             icon: const Icon(Icons.refresh),
+          ),
+          IconButton(
+            tooltip: l10n.settingsTitle,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+            ),
+            icon: const Icon(Icons.settings_outlined),
           ),
         ],
         bottom: controller.isRefreshing && controller.devices.isNotEmpty

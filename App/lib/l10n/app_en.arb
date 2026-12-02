@@ -1,12 +1,10 @@
 {
   "@@locale": "en",
-
   "appTitle": "BT Inspector",
   "devicesTitle": "Devices",
   "refresh": "Refresh",
   "retry": "Retry",
   "notAvailable": "not available",
-
   "connected": "Connected",
   "notConnected": "Not connected",
   "noPairedDevices": "No paired devices found. Pair a device in the Android Bluetooth settings first.",
@@ -16,16 +14,18 @@
   "bluetoothUnavailable": "This phone has no Bluetooth adapter.",
   "errorLoadingDevices": "Could not load devices: {message}",
   "@errorLoadingDevices": {
-    "placeholders": { "message": { "type": "String" } }
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
   },
-
   "permissionTitle": "Bluetooth permission needed",
   "permissionExplanation": "BT Inspector needs the \"Nearby devices\" permission to list your paired Bluetooth devices and to read their battery level and firmware version.",
   "permissionDeniedConsequence": "If you deny it, the device list stays empty and no data can be read from your devices.",
   "grantPermission": "Grant permission",
   "permissionPermanentlyDenied": "The permission was denied permanently. You can turn it on in the app settings.",
   "openAppSettings": "Open app settings",
-
   "deviceDetails": "Device details",
   "sectionGeneral": "General",
   "sectionDeviceInfo": "Device information",
@@ -45,7 +45,11 @@
   "fieldSerial": "Serial number",
   "batteryPercent": "{level} %",
   "@batteryPercent": {
-    "placeholders": { "level": { "type": "int" } }
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
   },
   "manufacturerFromDevice": "reported by the device",
   "manufacturerFromName": "derived from the device name",
@@ -55,15 +59,17 @@
   "gattTimeout": "The device did not answer in time. Make sure it is switched on and nearby.",
   "gattFailed": "Could not read all data over Bluetooth Low Energy ({code}).",
   "@gattFailed": {
-    "placeholders": { "code": { "type": "String" } }
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
   },
   "noServices": "No services known",
-
   "typeClassic": "Classic",
   "typeLe": "Bluetooth Low Energy",
   "typeDual": "Dual mode (Classic + LE)",
   "typeUnknown": "Unknown",
-
   "categoryAudio": "Audio",
   "categoryComputer": "Computer",
   "categoryPhone": "Phone",
@@ -76,5 +82,10 @@
   "categoryKeyboard": "Keyboard",
   "categoryMouse": "Mouse",
   "categoryPeripheral": "Input device",
-  "categoryUnknown": "Other"
+  "categoryUnknown": "Other",
+  "settingsTitle": "Settings",
+  "themeTitle": "Appearance",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System"
 }

@@ -6,16 +6,20 @@ import 'bluetooth/bluetooth_api.dart';
 import 'devices/devices_controller.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'permissions/permission_service.dart';
+import 'settings/settings_controller.dart';
 import 'ui/devices/devices_screen.dart';
 import 'ui/theme.dart';
 
 class BtInspectorApp extends StatelessWidget {
-  const BtInspectorApp({super.key});
+  const BtInspectorApp({super.key, required this.settings});
+
+  final SettingsController settings;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider.value(value: settings),
         ChangeNotifierProvider(
           create: (_) => DevicesController(
             api: BluetoothApi(),
@@ -23,19 +27,22 @@ class BtInspectorApp extends StatelessWidget {
           )..init(),
         ),
       ],
-      child: MaterialApp(
-        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light(),
-        darkTheme: AppTheme.dark(),
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const _RefreshOnResume(child: DevicesScreen()),
+      child: Consumer<SettingsController>(
+        builder: (context, settings, _) => MaterialApp(
+          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          themeMode: settings.themeMode,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const _RefreshOnResume(child: DevicesScreen()),
+        ),
       ),
     );
   }

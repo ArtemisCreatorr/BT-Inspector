@@ -207,4 +207,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryUnknown => 'Other';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get themeTitle => 'Appearance';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
 }
