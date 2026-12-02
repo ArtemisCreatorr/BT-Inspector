@@ -509,4 +509,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String rssiValue(int rssi) {
     return '$rssi dBm';
   }
+
+  @override
+  String get findDevice => 'Find device';
+
+  @override
+  String findTitle(String device) {
+    return 'Find $device';
+  }
+
+  @override
+  String get findSearching => 'Looking for the signal…';
+
+  @override
+  String get findLost => 'Signal lost';
+
+  @override
+  String get findVeryClose => 'Very close';
+
+  @override
+  String get findNear => 'Near';
+
+  @override
+  String get findFar => 'Far';
+
+  @override
+  String get findVeryFar => 'Very far';
+
+  @override
+  String findDistance(String meters) {
+    return 'about $meters m';
+  }
+
+  @override
+  String get findHint =>
+      'Walk around: the circle grows and turns green as you get closer. Works with devices that send Bluetooth Low Energy signals; many devices stop sending while they are connected.';
 }

@@ -8,6 +8,7 @@ import '../../devices/devices_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../storage/device_store.dart';
 import '../../storage/stored_device.dart';
+import '../find/find_device_screen.dart';
 import '../firmware/firmware_section.dart';
 import '../formatting.dart';
 import '../labels.dart';
@@ -72,6 +73,18 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
                   ? const Icon(Icons.star, color: Colors.amber)
                   : const Icon(Icons.star_border),
             ),
+          IconButton(
+            tooltip: l10n.findDevice,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => FindDeviceScreen(
+                  address: widget.address,
+                  name: title ?? widget.address,
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.location_searching),
+          ),
           IconButton(
             tooltip: l10n.readAgain,
             onPressed: loading

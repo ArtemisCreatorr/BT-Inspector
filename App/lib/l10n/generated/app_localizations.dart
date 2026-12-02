@@ -963,6 +963,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{rssi} dBm'**
   String rssiValue(int rssi);
+
+  /// No description provided for @findDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Find device'**
+  String get findDevice;
+
+  /// No description provided for @findTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find {device}'**
+  String findTitle(String device);
+
+  /// No description provided for @findSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the signal…'**
+  String get findSearching;
+
+  /// No description provided for @findLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal lost'**
+  String get findLost;
+
+  /// No description provided for @findVeryClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Very close'**
+  String get findVeryClose;
+
+  /// No description provided for @findNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Near'**
+  String get findNear;
+
+  /// No description provided for @findFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Far'**
+  String get findFar;
+
+  /// No description provided for @findVeryFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Very far'**
+  String get findVeryFar;
+
+  /// No description provided for @findDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'about {meters} m'**
+  String findDistance(String meters);
+
+  /// No description provided for @findHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk around: the circle grows and turns green as you get closer. Works with devices that send Bluetooth Low Energy signals; many devices stop sending while they are connected.'**
+  String get findHint;
 }
 
 class _AppLocalizationsDelegate

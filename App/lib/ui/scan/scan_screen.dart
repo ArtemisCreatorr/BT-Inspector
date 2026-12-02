@@ -7,6 +7,7 @@ import '../../devices/scan_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../storage/device_store.dart';
 import '../devices/device_detail_screen.dart';
+import '../find/find_device_screen.dart';
 import '../widgets/settings_button.dart';
 import '../widgets/status_view.dart';
 
@@ -97,6 +98,14 @@ class ScanResultTile extends StatelessWidget {
       child: ListTile(
         enabled: !stale,
         onTap: () => _open(context),
+        onLongPress: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => FindDeviceScreen(
+              address: result.address,
+              name: result.name ?? result.address,
+            ),
+          ),
+        ),
         leading: SignalIcon(rssi: result.rssi),
         title: Text(
           result.name ?? l10n.unknownDevice,

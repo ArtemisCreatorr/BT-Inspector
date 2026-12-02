@@ -42,8 +42,16 @@ class ScanController extends ChangeNotifier {
   /// Every advertisement as it arrives, e.g. for the signal meter (FR-10).
   Stream<BleScanResult> get updates => _updates.stream;
 
-  Future<void> start({bool clear = true}) async {
-    if (isScanning) return;
+  /// Starts a scan. With [untilStopped] the scan runs until [stop] is called, e.g. while
+  /// the "Find my device" screen is open.
+  Future<void> start({bool clear = true, bool untilStopped = false}) async {
+    if (isScanning) {
+      if (untilStopped) {
+        _timer?.cancel();
+        _timer = null;
+      }
+      return;
+    }
     var permission = await _permissions.bluetoothStatus();
     if (permission != PermissionResult.granted) {
       permission = await _permissions.requestBluetooth();
@@ -68,7 +76,7 @@ class ScanController extends ChangeNotifier {
       },
       onDone: stop,
     );
-    _timer = Timer(duration, stop);
+    if (!untilStopped) _timer = Timer(duration, stop);
     _notify();
   }
 

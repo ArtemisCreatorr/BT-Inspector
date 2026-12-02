@@ -287,5 +287,29 @@
         "type": "int"
       }
     }
-  }
+  },
+  "findDevice": "Find device",
+  "findTitle": "Find {device}",
+  "@findTitle": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "findSearching": "Looking for the signal…",
+  "findLost": "Signal lost",
+  "findVeryClose": "Very close",
+  "findNear": "Near",
+  "findFar": "Far",
+  "findVeryFar": "Very far",
+  "findDistance": "about {meters} m",
+  "@findDistance": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "findHint": "Walk around: the circle grows and turns green as you get closer. Works with devices that send Bluetooth Low Energy signals; many devices stop sending while they are connected."
 }
