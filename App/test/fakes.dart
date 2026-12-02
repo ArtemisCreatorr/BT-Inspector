@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:bt_inspector/bluetooth/bluetooth_api.dart';
 import 'package:bt_inspector/bluetooth/bt_device.dart';
 import 'package:bt_inspector/bluetooth/device_details.dart';
+import 'package:bt_inspector/bluetooth/scan_result.dart';
 import 'package:bt_inspector/permissions/permission_service.dart';
 
 class FakeBluetoothApi implements BluetoothApi {
@@ -23,6 +26,12 @@ class FakeBluetoothApi implements BluetoothApi {
     String address, {
     Duration timeout = const Duration(seconds: 12),
   }) async => details[address] ?? const DeviceDetails(gattError: 'timeout');
+
+  /// Controls the fake scan stream.
+  StreamController<BleScanResult> scanEvents = StreamController.broadcast();
+
+  @override
+  Stream<BleScanResult> scan() => scanEvents.stream;
 
   @override
   Future<void> openBluetoothSettings() async {}

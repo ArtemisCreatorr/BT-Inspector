@@ -477,4 +477,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String exportFailed(String message) {
     return 'Export failed: $message';
   }
+
+  @override
+  String get scanTitle => 'Nearby';
+
+  @override
+  String get startScan => 'Scan';
+
+  @override
+  String get stopScan => 'Stop';
+
+  @override
+  String get scanning => 'Searching for devices…';
+
+  @override
+  String get scanEmpty => 'No scan yet';
+
+  @override
+  String get scanEmptyHint =>
+      'Tap Scan to search for Bluetooth Low Energy devices nearby. The scan stops after 30 seconds.';
+
+  @override
+  String scanFailed(String code) {
+    return 'Scan failed ($code).';
+  }
+
+  @override
+  String get unknownDevice => 'Unknown device';
+
+  @override
+  String rssiValue(int rssi) {
+    return '$rssi dBm';
+  }
 }

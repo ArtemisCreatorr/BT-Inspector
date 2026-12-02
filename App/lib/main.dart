@@ -5,6 +5,7 @@ import 'app.dart';
 import 'bluetooth/bluetooth_api.dart';
 import 'config.dart';
 import 'devices/devices_controller.dart';
+import 'devices/scan_controller.dart';
 import 'firmware/firmware_controller.dart';
 import 'firmware/firmware_service.dart';
 import 'firmware/providers/providers.dart';
@@ -24,8 +25,9 @@ Future<void> main() async {
   final notifications = NotificationService();
   await notifications.init();
   const permissions = PermissionService();
+  final api = BluetoothApi();
   final devices = DevicesController(
-    api: BluetoothApi(),
+    api: api,
     permissions: permissions,
     store: store,
     batteryListener: LowBatteryMonitor(
@@ -49,6 +51,7 @@ Future<void> main() async {
       settings: settings,
       store: store,
       devices: devices,
+      scan: ScanController(api: api, permissions: permissions),
       firmware: firmware,
       notifications: notifications,
       permissions: permissions,

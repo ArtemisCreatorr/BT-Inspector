@@ -264,5 +264,28 @@
         "type": "String"
       }
     }
+  },
+  "scanTitle": "Nearby",
+  "startScan": "Scan",
+  "stopScan": "Stop",
+  "scanning": "Searching for devices…",
+  "scanEmpty": "No scan yet",
+  "scanEmptyHint": "Tap Scan to search for Bluetooth Low Energy devices nearby. The scan stops after 30 seconds.",
+  "scanFailed": "Scan failed ({code}).",
+  "@scanFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownDevice": "Unknown device",
+  "rssiValue": "{rssi} dBm",
+  "@rssiValue": {
+    "placeholders": {
+      "rssi": {
+        "type": "int"
+      }
+    }
   }
 }

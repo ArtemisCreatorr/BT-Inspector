@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'devices/devices_controller.dart';
+import 'devices/scan_controller.dart';
 import 'firmware/firmware_controller.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'notifications/notification_service.dart';
@@ -18,6 +19,7 @@ class BtInspectorApp extends StatelessWidget {
     required this.settings,
     required this.store,
     required this.devices,
+    required this.scan,
     required this.firmware,
     required this.notifications,
     required this.permissions,
@@ -26,6 +28,7 @@ class BtInspectorApp extends StatelessWidget {
   final SettingsController settings;
   final DeviceStore store;
   final DevicesController devices;
+  final ScanController scan;
   final FirmwareController firmware;
   final NotificationService notifications;
   final PermissionService permissions;
@@ -37,6 +40,7 @@ class BtInspectorApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: settings),
         ChangeNotifierProvider.value(value: store),
         ChangeNotifierProvider.value(value: devices),
+        ChangeNotifierProvider.value(value: scan),
         ChangeNotifierProvider.value(value: firmware),
         Provider.value(value: notifications),
         Provider.value(value: permissions),

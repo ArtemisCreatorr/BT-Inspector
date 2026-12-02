@@ -16,9 +16,16 @@ import '../widgets/info_row.dart';
 /// FR-02: everything the device exposes. Reads battery and device information on open
 /// if the device is paired; otherwise shows the values stored in the history (FR-05).
 class DeviceDetailScreen extends StatefulWidget {
-  const DeviceDetailScreen({super.key, required this.address});
+  const DeviceDetailScreen({
+    super.key,
+    required this.address,
+    this.readOnOpen = false,
+  });
 
   final String address;
+
+  /// Read the device data on open even if the device is not paired, e.g. after a scan.
+  final bool readOnOpen;
 
   @override
   State<DeviceDetailScreen> createState() => _DeviceDetailScreenState();
@@ -31,7 +38,7 @@ class _DeviceDetailScreenState extends State<DeviceDetailScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final controller = context.read<DevicesController>();
-      if (controller.deviceFor(widget.address) != null) {
+      if (widget.readOnOpen || controller.deviceFor(widget.address) != null) {
         controller.loadDetails(widget.address);
       }
     });

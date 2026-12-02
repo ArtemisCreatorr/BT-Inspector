@@ -909,6 +909,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Export failed: {message}'**
   String exportFailed(String message);
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get scanTitle;
+
+  /// No description provided for @startScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get startScan;
+
+  /// No description provided for @stopScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopScan;
+
+  /// No description provided for @scanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for devices…'**
+  String get scanning;
+
+  /// No description provided for @scanEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No scan yet'**
+  String get scanEmpty;
+
+  /// No description provided for @scanEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Scan to search for Bluetooth Low Energy devices nearby. The scan stops after 30 seconds.'**
+  String get scanEmptyHint;
+
+  /// No description provided for @scanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan failed ({code}).'**
+  String scanFailed(String code);
+
+  /// No description provided for @unknownDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown device'**
+  String get unknownDevice;
+
+  /// No description provided for @rssiValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{rssi} dBm'**
+  String rssiValue(int rssi);
 }
 
 class _AppLocalizationsDelegate

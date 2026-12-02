@@ -10,8 +10,9 @@ import '../settings/settings_controller.dart';
 import 'devices/device_detail_screen.dart';
 import 'devices/devices_screen.dart';
 import 'history/history_screen.dart';
+import 'scan/scan_screen.dart';
 
-/// Bottom navigation between the live device list and the stored history.
+/// Bottom navigation between the paired devices, the BLE scan and the history.
 /// Also opens the device of a tapped notification and asks once for the
 /// notification permission.
 class HomeScreen extends StatefulWidget {
@@ -98,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       body: IndexedStack(
         index: _index,
-        children: const [DevicesScreen(), HistoryScreen()],
+        children: const [DevicesScreen(), ScanScreen(), HistoryScreen()],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
@@ -108,6 +109,10 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: const Icon(Icons.bluetooth),
             selectedIcon: const Icon(Icons.bluetooth_connected),
             label: l10n.devicesTitle,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.radar),
+            label: l10n.scanTitle,
           ),
           NavigationDestination(
             icon: const Icon(Icons.history),

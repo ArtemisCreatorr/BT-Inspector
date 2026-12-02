@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 
 import 'bt_device.dart';
 import 'device_details.dart';
+import 'scan_result.dart';
 
 /// State of the phone's Bluetooth adapter.
 class AdapterState {
@@ -27,12 +30,15 @@ class BluetoothApiException implements Exception {
 ///
 /// All methods are asynchronous; the native side does the work off the UI thread.
 class BluetoothApi {
-  BluetoothApi({MethodChannel? channel})
-    : _channel = channel ?? const MethodChannel(channelName);
+  BluetoothApi({MethodChannel? channel, EventChannel? scanChannel})
+    : _channel = channel ?? const MethodChannel(channelName),
+      _scanChannel = scanChannel ?? const EventChannel(scanChannelName);
 
   static const channelName = 'de.artem.bt_inspector/bluetooth';
+  static const scanChannelName = 'de.artem.bt_inspector/scan';
 
   final MethodChannel _channel;
+  final EventChannel _scanChannel;
 
   Future<AdapterState> getAdapterState() async {
     final map = await _invoke<Map<Object?, Object?>>('getAdapterState');
@@ -61,6 +67,21 @@ class BluetoothApi {
     });
     return DeviceDetails.fromMap(map ?? const {});
   }
+
+  /// BLE advertisements nearby (FR-09). The scan runs while the stream is listened to.
+  Stream<BleScanResult> scan() => _scanChannel
+      .receiveBroadcastStream()
+      .map((event) => BleScanResult.fromMap(event as Map<Object?, Object?>))
+      .transform(
+        StreamTransformer.fromHandlers(
+          handleError: (error, stackTrace, sink) => sink.addError(
+            error is PlatformException
+                ? BluetoothApiException(error.code, error.message)
+                : error,
+            stackTrace,
+          ),
+        ),
+      );
 
   Future<void> openBluetoothSettings() =>
       _invoke<void>('openBluetoothSettings');
