@@ -22,7 +22,9 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   final settings = SettingsController(prefs);
   final store = await DeviceStore.open();
-  final notifications = NotificationService();
+  final notifications = NotificationService(
+    localizations: () => NotificationService.localizationsFor(settings.locale),
+  );
   await notifications.init();
   const permissions = PermissionService();
   final api = BluetoothApi();

@@ -21,7 +21,7 @@ abstract interface class FirmwareNotifier {
 /// device: the device address is the payload and is published on [taps].
 class NotificationService implements FirmwareNotifier, LowBatteryNotifier {
   NotificationService({AppLocalizations Function()? localizations})
-    : _localizations = localizations ?? _systemLocalizations;
+    : _localizations = localizations ?? (() => localizationsFor(null));
 
   static const _firmwareChannel = AndroidNotificationDetails(
     'firmware_updates',
@@ -121,8 +121,9 @@ class NotificationService implements FirmwareNotifier, LowBatteryNotifier {
   static int _idFor(String kind, String address) =>
       Object.hash(kind, address) & 0x7fffffff;
 
-  static AppLocalizations _systemLocalizations() {
-    final locale = PlatformDispatcher.instance.locale;
+  /// Texts in [preferred] if set, otherwise in the system language, falling back to English.
+  static AppLocalizations localizationsFor(Locale? preferred) {
+    final locale = preferred ?? PlatformDispatcher.instance.locale;
     final supported = AppLocalizations.supportedLocales.any(
       (l) => l.languageCode == locale.languageCode,
     );

@@ -43,6 +43,26 @@ class SettingsScreen extends StatelessWidget {
                   settings.setThemeMode(selection.single),
             ),
           ),
+          _SectionHeader(l10n.languageTitle),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: SegmentedButton<String>(
+              segments: [
+                ButtonSegment(
+                  value: '',
+                  icon: const Icon(Icons.phone_android),
+                  label: Text(l10n.languageSystem),
+                ),
+                ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
+                ButtonSegment(value: 'de', label: Text(l10n.languageGerman)),
+              ],
+              selected: {settings.locale?.languageCode ?? ''},
+              onSelectionChanged: (selection) {
+                final code = selection.single;
+                settings.setLocale(code.isEmpty ? null : Locale(code));
+              },
+            ),
+          ),
           _SectionHeader(l10n.notificationsTitle),
           const NotificationPermissionTile(),
           SwitchListTile(
