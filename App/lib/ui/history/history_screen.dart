@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../devices/device_query.dart';
 import '../../devices/devices_controller.dart';
 import '../../firmware/firmware_controller.dart';
 import '../../firmware/firmware_service.dart';
@@ -11,12 +12,22 @@ import '../devices/device_detail_screen.dart';
 import '../firmware/firmware_section.dart';
 import '../formatting.dart';
 import '../labels.dart';
+import '../widgets/device_filter_bar.dart';
+import '../widgets/no_matches_view.dart';
 import '../widgets/settings_button.dart';
 import '../widgets/status_view.dart';
 
 /// FR-05: every device the app has seen, also when it is not connected or paired anymore.
-class HistoryScreen extends StatelessWidget {
+/// FR-08: the list can be searched, filtered and sorted.
+class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
+
+  @override
+  State<HistoryScreen> createState() => _HistoryScreenState();
+}
+
+class _HistoryScreenState extends State<HistoryScreen> {
+  DeviceQuery _query = const DeviceQuery(sort: DeviceSort.lastSeen);
 
   @override
   Widget build(BuildContext context) {
@@ -51,18 +62,56 @@ class HistoryScreen extends StatelessWidget {
               title: l10n.historyEmpty,
               message: l10n.historyEmptyHint,
             )
-          : ListView.builder(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              itemCount: store.devices.length,
-              itemBuilder: (context, index) {
-                final device = store.devices[index];
-                return _HistoryTile(
-                  device: device,
-                  connected: live.deviceFor(device.address)?.connected ?? false,
-                  firmwareStatus: firmware.statusFor(device.address),
-                );
-              },
-            ),
+          : _buildList(store, live, firmware),
+    );
+  }
+
+  Widget _buildList(
+    DeviceStore store,
+    DevicesController live,
+    FirmwareController firmware,
+  ) {
+    final items = [
+      for (final device in store.devices)
+        DeviceListItem(
+          value: device,
+          address: device.address,
+          name: device.displayName,
+          category: device.category,
+          connected: live.deviceFor(device.address)?.connected ?? false,
+          lastSeen: device.lastSeen,
+          favorite: device.isFavorite,
+          searchTerms: [device.name, device.manufacturer, device.model],
+        ),
+    ];
+    final visible = _query.apply(items);
+    return Column(
+      children: [
+        DeviceFilterBar(
+          query: _query,
+          onChanged: (query) => setState(() => _query = query),
+          categories: {for (final item in items) item.category},
+        ),
+        Expanded(
+          child: visible.isEmpty
+              ? NoMatchesView(
+                  onClear: () =>
+                      setState(() => _query = DeviceQuery(sort: _query.sort)),
+                )
+              : ListView.builder(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  itemCount: visible.length,
+                  itemBuilder: (context, index) {
+                    final item = visible[index];
+                    return _HistoryTile(
+                      device: item.value,
+                      connected: item.connected,
+                      firmwareStatus: firmware.statusFor(item.address),
+                    );
+                  },
+                ),
+        ),
+      ],
     );
   }
 

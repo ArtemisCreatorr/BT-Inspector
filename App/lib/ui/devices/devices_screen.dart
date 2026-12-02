@@ -2,19 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../bluetooth/bt_device.dart';
+import '../../devices/device_query.dart';
 import '../../devices/devices_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../permissions/permission_service.dart';
 import '../../storage/device_store.dart';
 import '../../storage/stored_device.dart';
+import '../widgets/device_filter_bar.dart';
+import '../widgets/no_matches_view.dart';
 import '../widgets/settings_button.dart';
 import '../widgets/status_view.dart';
 import 'device_detail_screen.dart';
 import 'device_tile.dart';
 
 /// FR-01: paired devices, connected ones marked and listed first.
-class DevicesScreen extends StatelessWidget {
+/// FR-08: the list can be searched, filtered and sorted.
+class DevicesScreen extends StatefulWidget {
   const DevicesScreen({super.key});
+
+  @override
+  State<DevicesScreen> createState() => _DevicesScreenState();
+}
+
+class _DevicesScreenState extends State<DevicesScreen> {
+  DeviceQuery _query = const DeviceQuery();
 
   @override
   Widget build(BuildContext context) {
@@ -39,15 +50,25 @@ class DevicesScreen extends StatelessWidget {
               )
             : null,
       ),
-      body: _DevicesBody(controller: controller),
+      body: _DevicesBody(
+        controller: controller,
+        query: _query,
+        onQueryChanged: (query) => setState(() => _query = query),
+      ),
     );
   }
 }
 
 class _DevicesBody extends StatelessWidget {
-  const _DevicesBody({required this.controller});
+  const _DevicesBody({
+    required this.controller,
+    required this.query,
+    required this.onQueryChanged,
+  });
 
   final DevicesController controller;
+  final DeviceQuery query;
+  final ValueChanged<DeviceQuery> onQueryChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -104,53 +125,65 @@ class _DevicesBody extends StatelessWidget {
             ],
           );
         }
-        final entries = _entries(
-          controller.devices,
-          context.watch<DeviceStore>(),
-        );
-        return RefreshIndicator(
-          onRefresh: controller.refresh,
-          child: ListView.builder(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            itemCount: entries.length,
-            itemBuilder: (context, index) {
-              final (device, stored) = entries[index];
-              return DeviceTile(
-                device: device,
-                customName: stored?.customName,
-                favorite: stored?.isFavorite ?? false,
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => DeviceDetailScreen(address: device.address),
-                  ),
-                ),
-              );
-            },
-          ),
+        final store = context.watch<DeviceStore>();
+        final items = [
+          for (final device in controller.devices)
+            _listItem(device, store.byAddress(device.address)),
+        ];
+        final visible = query.apply(items);
+        return Column(
+          children: [
+            DeviceFilterBar(
+              query: query,
+              onChanged: onQueryChanged,
+              categories: {for (final item in items) item.category},
+            ),
+            Expanded(
+              child: visible.isEmpty
+                  ? NoMatchesView(
+                      onClear: () =>
+                          onQueryChanged(DeviceQuery(sort: query.sort)),
+                    )
+                  : RefreshIndicator(
+                      onRefresh: controller.refresh,
+                      child: ListView.builder(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        itemCount: visible.length,
+                        itemBuilder: (context, index) {
+                          final (device, stored) = visible[index].value;
+                          return DeviceTile(
+                            device: device,
+                            customName: stored?.customName,
+                            favorite: stored?.isFavorite ?? false,
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    DeviceDetailScreen(address: device.address),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+            ),
+          ],
         );
     }
   }
-}
 
-/// Live devices with their stored data: favourites first (FR-07), then connected ones,
-/// then by name.
-List<(BtDevice, StoredDevice?)> _entries(
-  List<BtDevice> devices,
-  DeviceStore store,
-) {
-  final entries = [
-    for (final device in devices) (device, store.byAddress(device.address)),
-  ];
-  entries.sort((a, b) {
-    final favoriteA = a.$2?.isFavorite ?? false;
-    final favoriteB = b.$2?.isFavorite ?? false;
-    if (favoriteA != favoriteB) return favoriteA ? -1 : 1;
-    if (a.$1.connected != b.$1.connected) return a.$1.connected ? -1 : 1;
-    final nameA = a.$2?.displayName ?? a.$1.displayName;
-    final nameB = b.$2?.displayName ?? b.$1.displayName;
-    return nameA.toLowerCase().compareTo(nameB.toLowerCase());
-  });
-  return entries;
+  DeviceListItem<(BtDevice, StoredDevice?)> _listItem(
+    BtDevice device,
+    StoredDevice? stored,
+  ) => DeviceListItem(
+    value: (device, stored),
+    address: device.address,
+    name: stored?.customName ?? device.displayName,
+    category: device.category,
+    connected: device.connected,
+    lastSeen: stored?.lastSeen ?? DateTime.now(),
+    favorite: stored?.isFavorite ?? false,
+    searchTerms: [device.name, device.alias, stored?.manufacturer],
+  );
 }
 
 /// NFR-02: explains why the permission is needed and what happens without it.

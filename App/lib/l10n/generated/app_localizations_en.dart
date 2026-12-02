@@ -410,4 +410,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removeFavorite => 'Remove from favourites';
+
+  @override
+  String get searchHint => 'Search name, address, manufacturer';
+
+  @override
+  String get filterConnected => 'Connected';
+
+  @override
+  String sortBy(String order) {
+    return 'Sort: $order';
+  }
+
+  @override
+  String get sortConnected => 'Connected first';
+
+  @override
+  String get sortName => 'Name';
+
+  @override
+  String get sortType => 'Type';
+
+  @override
+  String get sortLastSeen => 'Last seen';
+
+  @override
+  String get noMatches => 'No devices match your search or filter.';
+
+  @override
+  String get clearFilter => 'Clear filter';
 }

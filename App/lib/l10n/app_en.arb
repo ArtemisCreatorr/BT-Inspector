@@ -210,5 +210,21 @@
   "renameHint": "Leave empty to use the device name",
   "fieldCustomName": "Your name for it",
   "addFavorite": "Mark as favourite",
-  "removeFavorite": "Remove from favourites"
+  "removeFavorite": "Remove from favourites",
+  "searchHint": "Search name, address, manufacturer",
+  "filterConnected": "Connected",
+  "sortBy": "Sort: {order}",
+  "@sortBy": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "sortConnected": "Connected first",
+  "sortName": "Name",
+  "sortType": "Type",
+  "sortLastSeen": "Last seen",
+  "noMatches": "No devices match your search or filter.",
+  "clearFilter": "Clear filter"
 }

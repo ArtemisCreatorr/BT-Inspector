@@ -795,6 +795,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove from favourites'**
   String get removeFavorite;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name, address, manufacturer'**
+  String get searchHint;
+
+  /// No description provided for @filterConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get filterConnected;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {order}'**
+  String sortBy(String order);
+
+  /// No description provided for @sortConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected first'**
+  String get sortConnected;
+
+  /// No description provided for @sortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sortName;
+
+  /// No description provided for @sortType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get sortType;
+
+  /// No description provided for @sortLastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen'**
+  String get sortLastSeen;
+
+  /// No description provided for @noMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No devices match your search or filter.'**
+  String get noMatches;
+
+  /// No description provided for @clearFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filter'**
+  String get clearFilter;
 }
 
 class _AppLocalizationsDelegate
