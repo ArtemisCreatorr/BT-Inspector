@@ -5,13 +5,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SettingsController extends ChangeNotifier {
   SettingsController(this._prefs)
     : _themeMode = _parseThemeMode(_prefs.getString(_themeKey)),
-      _locale = _parseLocale(_prefs.getString(_localeKey));
+      _locale = _parseLocale(_prefs.getString(_localeKey)) ?? const Locale('zh');
 
   static const _themeKey = 'theme_mode';
   static const _localeKey = 'locale';
 
   /// Languages of the UI (FR-12).
-  static const supportedLanguages = ['en', 'de'];
+  static const supportedLanguages = ['en', 'de', 'zh'];
   static const _notificationPromptKey = 'notification_prompt_shown';
   static const _lowBatteryWarningKey = 'low_battery_warning';
   static const _lowBatteryThresholdKey = 'low_battery_threshold';
