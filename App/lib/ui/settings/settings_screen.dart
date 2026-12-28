@@ -55,6 +55,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
                 ButtonSegment(value: 'de', label: Text(l10n.languageGerman)),
+                ButtonSegment(value: 'zh', label: Text(l10n.languageChinese)),
               ],
               selected: {settings.locale?.languageCode ?? ''},
               onSelectionChanged: (selection) {
