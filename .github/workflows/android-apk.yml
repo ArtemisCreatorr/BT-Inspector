@@ -3,9 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [main]
-    paths:
-      - 'App/**'
-      - '.github/workflows/android-apk.yml'
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -56,4 +54,3 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: App/build/app/outputs/flutter-apk/app-release.apk
-
